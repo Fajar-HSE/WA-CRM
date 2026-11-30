@@ -179,6 +179,17 @@ export async function embedTexts(
           code: 'embeddings_malformed',
         })
       }
+      // A non-finite number (NaN/Infinity) would otherwise reach Postgres
+      // and fail insertion/RPC (or silently degrade to lexical search).
+      // Reject it here as a malformed embedding so callers can fall back
+      // cleanly. Vector length is intentionally NOT checked here: the
+      // column is an unconstrained pgvector `vector` (migration 067) and
+      // callers compare only same-sized vectors.
+      if (r.embedding.some((v) => typeof v !== 'number' || !Number.isFinite(v))) {
+        throw new AiError(t('ai.embeddingsMalformed'), {
+          code: 'embeddings_malformed',
+        })
+      }
       out.push(r.embedding)
     }
   }

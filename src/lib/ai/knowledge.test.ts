@@ -168,6 +168,12 @@ describe('retrieveKnowledge', () => {
     expect(out).toEqual(expect.arrayContaining(['BROAD', 'FOCUS']))
   })
 
+  it('embeds the question quickly: one retry at most and a short timeout', async () => {
+    const { db } = makeDb()
+    await retrieveKnowledge(db, 'acct', { embeddings: { apiKey: 'sk-x', baseUrl: null, model: null, dimensions: null } }, 'q', 3)
+    expect(h.embedTexts.mock.calls[0][2]).toEqual({ task: 'query', maxRetries: 1, timeoutMs: 8000 })
+  })
+
   it('does not embed the focus twice when it equals the query', async () => {
     const { db } = makeDb()
     await retrieveKnowledge(db, 'acct', { embeddings: { apiKey: 'sk-x', baseUrl: null, model: null, dimensions: null } }, 'q', 3, { focusText: ' q ' })

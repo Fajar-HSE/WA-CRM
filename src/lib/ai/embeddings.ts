@@ -113,10 +113,11 @@ export function toVectorLiteral(embedding: number[]): string {
 export async function embedTexts(
   settings: EmbeddingsSettings,
   inputs: string[],
-  opts: { task?: EmbeddingTask } = {},
+  opts: { task?: EmbeddingTask; maxRetries?: number; timeoutMs?: number } = {},
 ): Promise<number[][]> {
   if (inputs.length === 0) return []
-  const timeoutMs = aiRequestTimeoutMs()
+  const timeoutMs = opts.timeoutMs ?? aiRequestTimeoutMs()
+  const maxRetries = opts.maxRetries ?? MAX_RETRIES
 
   const custom = !!(settings.baseUrl ?? '').trim()
   const model = (settings.model ?? '').trim() || (custom ? '' : DEFAULT_EMBEDDING_MODEL)
@@ -175,7 +176,7 @@ export async function embedTexts(
       }
       // A provider's "too fast" / "busy" answer is temporary: wait and retry
       // a few times instead of failing the whole batch.
-      if (!RETRYABLE_STATUS.has(res.status) || attempt >= MAX_RETRIES) break
+      if (!RETRYABLE_STATUS.has(res.status) || attempt >= maxRetries) break
       await sleep(retryDelayMs(res, attempt))
     }
 

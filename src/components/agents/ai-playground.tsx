@@ -14,6 +14,8 @@ interface Turn {
   handoff?: boolean;
   /** assistant-only: knowledge-base excerpts the agent was given. */
   sources?: string[];
+  /** assistant-only: how long the KB search and the model call took (ms). */
+  timings?: { kb_ms: number; ai_ms: number };
 }
 
 export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
@@ -68,6 +70,10 @@ export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
           sources: Array.isArray(data.sources)
             ? data.sources.filter((s: unknown): s is string => typeof s === 'string')
             : undefined,
+          timings:
+            data.timings && typeof data.timings.kb_ms === 'number' && typeof data.timings.ai_ms === 'number'
+              ? { kb_ms: data.timings.kb_ms, ai_ms: data.timings.ai_ms }
+              : undefined,
         },
       ]);
     } catch {
@@ -168,6 +174,14 @@ export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
                       ? t('sources', { count: turn.sources.length })
                       : t('noSources')}
                   </summary>
+                  {turn.timings && (
+                    <p className="mt-1">
+                      {t('timings', {
+                        kb: (turn.timings.kb_ms / 1000).toFixed(1),
+                        ai: (turn.timings.ai_ms / 1000).toFixed(1),
+                      })}
+                    </p>
+                  )}
                   {turn.sources.length > 0 && (
                     <ol className="mt-1 list-decimal space-y-1 pl-4">
                       {turn.sources.map((s, n) => (

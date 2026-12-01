@@ -297,6 +297,16 @@ describe('embedTexts retries a busy provider', () => {
     expect(fetchMock).toHaveBeenCalledTimes(4)
   })
 
+  it('retries only as often as the caller allows', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(rateLimited())
+    vi.stubGlobal('fetch', fetchMock)
+    const pending = embedTexts(openai(), ['a'], { maxRetries: 1 })
+    const assertion = expect(pending).rejects.toMatchObject({ code: 'rate_limited' })
+    await vi.advanceTimersByTimeAsync(1000)
+    await assertion
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
   it('does not retry an invalid key', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: false,

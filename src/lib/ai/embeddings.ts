@@ -1,6 +1,6 @@
 import { AiError } from './types'
 import { aiRequestTimeoutMs } from './defaults'
-import { providerHttpError, toNetworkError } from './providers/shared'
+import { AI_USER_AGENT, providerHttpError, toNetworkError } from './providers/shared'
 import { allowedPrivateHosts, validateHttpBaseUrl } from './providers/openai-compatible'
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { getT } from '@/lib/i18n/translate'
@@ -138,6 +138,7 @@ export async function embedTexts(
           headers: {
             Authorization: `Bearer ${settings.apiKey}`,
             'Content-Type': 'application/json',
+            'User-Agent': AI_USER_AGENT,
           },
           body: JSON.stringify(body),
           signal: AbortSignal.timeout(timeoutMs),

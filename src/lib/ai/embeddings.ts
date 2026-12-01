@@ -193,15 +193,19 @@ export async function embedTexts(
     }
 
     // Sort by index so order matches the input batch regardless of how
-    // the provider returns them. Require a real numeric index — defaulting
-    // a missing one to 0 would silently misalign chunks with their
-    // vectors (chunk N gets chunk M's embedding), so fail loud instead.
-    if (rows.some((r) => typeof r.index !== 'number')) {
+    // the provider returns them. A missing index reads as 0: Gemini's
+    // OpenAI-compatible endpoint omits zero values, so its first vector has
+    // none. The sorted indices must then be exactly 0..n-1; anything else
+    // could misalign chunks with their vectors (chunk N gets chunk M's
+    // embedding), so fail loud instead.
+    const ordered = rows
+      .map((r) => ({ ...r, index: r.index ?? 0 }))
+      .sort((a, b) => a.index - b.index)
+    if (ordered.some((r, position) => r.index !== position)) {
       throw new AiError(t('ai.embeddingsMissingIndices'), {
         code: 'embeddings_malformed',
       })
     }
-    const ordered = [...rows].sort((a, b) => a.index! - b.index!)
     for (const r of ordered) {
       if (!Array.isArray(r.embedding) || r.embedding.length === 0) {
         throw new AiError(t('ai.embeddingsMissingVector'), {

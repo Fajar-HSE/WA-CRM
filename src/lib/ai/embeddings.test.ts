@@ -119,6 +119,44 @@ describe('embedTexts', () => {
     await expect(embedTexts(openai(), ['a', 'b'])).rejects.toBeInstanceOf(AiError)
   })
 
+  const replyWith = (data: unknown[]) =>
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => ({ data }),
+      } as unknown as Response),
+    )
+
+  // Gemini's OpenAI-compatible endpoint drops the zero value, so the first
+  // vector (the only one, for a single input) arrives without `index`.
+  it('reads a single omitted index as 0 (single input)', async () => {
+    replyWith([{ embedding: [0.1] }])
+    await expect(embedTexts(openai(), ['a'])).resolves.toEqual([[0.1]])
+  })
+
+  it('reads a single omitted index as 0 and still orders the rest', async () => {
+    replyWith([
+      { index: 2, embedding: [2] },
+      { embedding: [0] },
+      { index: 1, embedding: [1] },
+    ])
+    await expect(embedTexts(openai(), ['a', 'b', 'c'])).resolves.toEqual([[0], [1], [2]])
+  })
+
+  it.each([
+    ['an omitted index next to an explicit 0', [{ embedding: [1] }, { index: 0, embedding: [2] }]],
+    ['a duplicated index', [{ index: 1, embedding: [1] }, { index: 1, embedding: [2] }]],
+    ['an index outside the batch', [{ embedding: [1] }, { index: 2, embedding: [2] }]],
+    ['a non-numeric index', [{ embedding: [1] }, { index: '1', embedding: [2] }]],
+  ])('throws on %s', async (_label, data) => {
+    replyWith(data)
+    await expect(embedTexts(openai(), ['a', 'b'])).rejects.toMatchObject({
+      code: 'embeddings_malformed',
+    })
+  })
+
   it('throws on a malformed response (count mismatch)', async () => {
     vi.stubGlobal(
       'fetch',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { providerHttpError } from './shared'
+import { errorDetail, providerHttpError } from './shared'
 
 function res(status: number, body: unknown): Response {
   return {
@@ -44,5 +44,35 @@ describe('providerHttpError', () => {
     const err = await providerHttpError('P', bad)
     expect(err.code).toBe('invalid_key')
     expect(err.message).toContain('HTTP 403')
+  })
+})
+
+function textRes(status: number, text: string): Response {
+  return { status, ok: false, text: async () => text } as unknown as Response
+}
+
+describe('errorDetail', () => {
+  it('reads OpenAI-style, string, message and detail shapes', async () => {
+    expect(await errorDetail(textRes(400, JSON.stringify({ error: { message: 'a' } })))).toBe('a')
+    expect(await errorDetail(textRes(400, JSON.stringify({ error: 'b' })))).toBe('b')
+    expect(await errorDetail(textRes(400, JSON.stringify({ message: 'c' })))).toBe('c')
+    expect(await errorDetail(textRes(400, JSON.stringify({ detail: 'd' })))).toBe('d')
+  })
+
+  it('shows the page title of an HTML block page', async () => {
+    const html = '<html><head><title>Attention Required! | Cloudflare</title></head><body>blocked</body></html>'
+    expect(await errorDetail(textRes(403, html))).toBe('Attention Required! | Cloudflare')
+  })
+
+  it('shows a short cleaned snippet of plain text and never keeps secrets', async () => {
+    const out = await errorDetail(textRes(403, 'Forbidden\n  for key sk-live-abcdefghijklmnop at 6281234567890'))
+    expect(out).toContain('Forbidden')
+    expect(out).not.toContain('abcdefghijklmnop')
+    expect(out).not.toContain('6281234567890')
+  })
+
+  it('clips long bodies and returns "" for an empty body', async () => {
+    expect((await errorDetail(textRes(500, 'x'.repeat(1000)))).length).toBeLessThanOrEqual(201)
+    expect(await errorDetail(textRes(500, '   '))).toBe('')
   })
 })

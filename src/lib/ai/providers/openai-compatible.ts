@@ -3,6 +3,7 @@ import { MAX_OUTPUT_TOKENS } from '../defaults'
 import {
   mergeConsecutive,
   normalizeUsage,
+  AI_USER_AGENT,
   providerHttpError,
   toNetworkError,
   type ProviderArgs,
@@ -128,6 +129,7 @@ export async function generateOpenAiCompatible(
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
+        'User-Agent': AI_USER_AGENT,
       },
       body: JSON.stringify({
         model,

@@ -1,5 +1,6 @@
 import { AiError, type AiUsage, type ChatMessage } from '../types'
 import { getT } from '@/lib/i18n/translate'
+import { scrubText } from '@/lib/logging/sanitize'
 
 const t = getT('LibErrors')
 
@@ -56,22 +57,60 @@ export function toNetworkError(err: unknown): AiError {
   })
 }
 
+/** Identifies this app to providers; some gateways refuse a bare client. */
+export const AI_USER_AGENT = 'KompetenCRM/1.0 (+https://kompeten.my.id)'
+
+const DETAIL_MAX = 200
+
+/**
+ * The reason a provider gave for an error. Providers differ: OpenAI-style
+ * `{error:{message}}`, `{error:"..."}`, `{message}`, `{detail}`, or no JSON
+ * at all (a gateway's HTML block page). For non-JSON bodies a short,
+ * cleaned text snippet is returned so the admin can see e.g.
+ * "Attention Required! | Cloudflare". Never throws.
+ */
+export async function errorDetail(res: Response): Promise<string> {
+  let raw = ''
+  try {
+    raw =
+      typeof res.text === 'function'
+        ? await res.text()
+        : JSON.stringify(await res.json())
+  } catch {
+    return ''
+  }
+  const trimmed = raw.trim()
+  if (!trimmed) return ''
+
+  try {
+    const body = JSON.parse(trimmed) as Record<string, unknown>
+    const err = body?.error
+    const pick =
+      typeof err === 'string'
+        ? err
+        : err && typeof err === 'object'
+          ? ((err as { message?: unknown }).message ?? '')
+          : (body?.message ?? body?.detail ?? '')
+    return typeof pick === 'string' ? clean(pick) : ''
+  } catch {
+    // Not JSON: use a text snippet (HTML title/tags stripped).
+    const title = /<title[^>]*>([^<]*)<\/title>/i.exec(trimmed)?.[1]
+    return clean(title ?? trimmed.replace(/<[^>]*>/g, ' '))
+  }
+}
+
+function clean(text: string): string {
+  const flat = scrubText(text.replace(/\s+/g, ' ').trim())
+  return flat.length > DETAIL_MAX ? `${flat.slice(0, DETAIL_MAX)}…` : flat
+}
+
 /** Build a typed AiError from a non-2xx provider response, pulling the
  *  provider's own error message out of the JSON body when present. */
 export async function providerHttpError(
   provider: string,
   res: Response,
 ): Promise<AiError> {
-  let detail = ''
-  try {
-    const body = (await res.json()) as { error?: { message?: string } | string }
-    detail =
-      typeof body?.error === 'string'
-        ? body.error
-        : (body?.error?.message ?? '')
-  } catch {
-    // Non-JSON error body — fall back to the status line.
-  }
+  const detail = await errorDetail(res)
 
   const { status } = res
   const code =

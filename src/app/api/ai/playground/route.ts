@@ -90,7 +90,10 @@ export async function POST(request: Request) {
     })
 
     const { text, handoff } = await generateReply({ config, systemPrompt, messages })
-    return NextResponse.json({ reply: text, handoff })
+    // What the agent was given from the knowledge base, shortened, so the
+    // admin can see why it answered (or handed off) the way it did.
+    const sources = knowledge.map((k) => k.replace(/\s+/g, ' ').trim().slice(0, 220))
+    return NextResponse.json({ reply: text, handoff, sources })
   } catch (err) {
     if (err instanceof AiError) {
       return NextResponse.json(

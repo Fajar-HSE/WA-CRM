@@ -323,3 +323,32 @@ describe('embedTexts retries a busy provider', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('Jina task types', () => {
+  const jina = (model = 'jina-embeddings-v3'): EmbeddingsSettings => ({
+    apiKey: 'k',
+    baseUrl: 'https://api.jina.ai/v1',
+    model,
+    dimensions: null,
+  })
+  const run = async (settings: EmbeddingsSettings, task?: 'query' | 'passage') => {
+    const fetchMock = vi.fn(async (_u: string, o: { body: string }) =>
+      okEmbeddings(JSON.parse(o.body).input.length),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    await embedTexts(settings, ['a'], task ? { task } : {})
+    return JSON.parse((fetchMock.mock.calls[0][1] as { body: string }).body)
+  }
+
+  it('sends retrieval.query / retrieval.passage to Jina v3', async () => {
+    expect((await run(jina(), 'query')).task).toBe('retrieval.query')
+    expect((await run(jina(), 'passage')).task).toBe('retrieval.passage')
+  })
+
+  it('sends no task without one, to other Jina models, or to other providers', async () => {
+    expect(await run(jina())).not.toHaveProperty('task')
+    expect(await run(jina('jina-clip-v2'), 'query')).not.toHaveProperty('task')
+    expect(await run(custom(), 'query')).not.toHaveProperty('task')
+    expect(await run(openai(), 'query')).not.toHaveProperty('task')
+  })
+})

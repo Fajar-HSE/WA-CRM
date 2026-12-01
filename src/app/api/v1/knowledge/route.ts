@@ -110,7 +110,7 @@ export async function POST(request: Request) {
           console.error('[api/v1/knowledge] replace error:', updErr);
           return fail('internal', 'Failed to save document', 500);
         }
-        const outcome = await indexDocument(ctx.supabase, ctx.accountId, existing.id, content);
+        const outcome = await indexDocument(ctx.supabase, ctx.accountId, existing.id, content, title);
         return ok({ ...serializeKnowledge(updated as KnowledgeRow), created: false, ...outcome }, 200);
       }
     }
@@ -130,7 +130,7 @@ export async function POST(request: Request) {
       return fail('internal', 'Failed to save document', 500);
     }
 
-    const outcome = await indexDocument(ctx.supabase, ctx.accountId, doc.id, content);
+    const outcome = await indexDocument(ctx.supabase, ctx.accountId, doc.id, content, title);
     return ok({ ...serializeKnowledge(doc as KnowledgeRow), created: true, ...outcome }, 201);
   } catch (err) {
     return toApiErrorResponse(err);

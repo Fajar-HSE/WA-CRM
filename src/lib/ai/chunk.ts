@@ -35,12 +35,29 @@ export function chunkText(
   for (const para of paragraphs) {
     if (para.length > maxChars) {
       // Paragraph alone exceeds the budget — flush what we have, then
-      // hard-split it into fixed windows.
+      // pack its lines (a list of units, one per line, must not be cut
+      // in the middle of an item), hard-splitting only a single line
+      // that is itself too long.
       flush()
-      for (let i = 0; i < para.length; i += maxChars) {
-        const slice = para.slice(i, i + maxChars).trim()
-        if (slice) chunks.push(slice)
+      let block = ''
+      const flushBlock = () => {
+        const trimmed = block.trim()
+        if (trimmed) chunks.push(trimmed)
+        block = ''
       }
+      for (const line of para.split('\n')) {
+        if (line.length > maxChars) {
+          flushBlock()
+          for (let i = 0; i < line.length; i += maxChars) {
+            const slice = line.slice(i, i + maxChars).trim()
+            if (slice) chunks.push(slice)
+          }
+          continue
+        }
+        if (block && block.length + 1 + line.length > maxChars) flushBlock()
+        block = block ? `${block}\n${line}` : line
+      }
+      flushBlock()
       continue
     }
     // +2 accounts for the "\n\n" joiner we add between paragraphs.
@@ -50,4 +67,22 @@ export function chunkText(
   flush()
 
   return chunks
+}
+
+/** Longest document title put in front of a chunk. */
+const TITLE_MAX_CHARS = 200
+
+/**
+ * A chunk read on its own often does not say what it is about ("Rp 3.500.000
+ * per peserta", a list of units). Putting the document's title in front of
+ * every chunk fixes that for both searches: the title words are embedded with
+ * the text and are matched by keyword search, and the model sees which
+ * document an excerpt comes from. Nothing is added when there is no title or
+ * the chunk already starts with it.
+ */
+export function contextualizeChunk(title: string | null | undefined, chunk: string): string {
+  const t = (title ?? '').replace(/\s+/g, ' ').trim().slice(0, TITLE_MAX_CHARS)
+  if (!t) return chunk
+  if (chunk.trim().toLowerCase().startsWith(t.toLowerCase())) return chunk
+  return `${t}\n\n${chunk}`
 }

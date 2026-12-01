@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AiConfig } from './types'
-import { chunkText } from './chunk'
+import { chunkText, contextualizeChunk } from './chunk'
 import { embedTexts, toVectorLiteral } from './embeddings'
 
 // ============================================================
@@ -35,8 +35,12 @@ export async function ingestDocument(
   config: Pick<AiConfig, 'embeddings'>,
   documentId: string,
   content: string,
+  opts: { title?: string | null } = {},
 ): Promise<IngestResult> {
-  const chunks = chunkText(content)
+  // Every chunk carries its document's title (see contextualizeChunk).
+  // Callers that already know the title pass it; otherwise it is read here.
+  const title = opts.title !== undefined ? opts.title : await documentTitle(db, documentId)
+  const chunks = chunkText(content).map((c) => contextualizeChunk(title, c))
 
   // Embed if a key is set, but DON'T let an embedding failure stop the
   // chunks from being stored: a failed embed must still leave the
@@ -45,7 +49,7 @@ export async function ingestDocument(
   let embedError: unknown = null
   if (config.embeddings && chunks.length > 0) {
     try {
-      embeddings = await embedTexts(config.embeddings, chunks)
+      embeddings = await embedTexts(config.embeddings, chunks, { task: 'passage' })
     } catch (err) {
       embedError = err
     }
@@ -151,7 +155,7 @@ export async function retrieveKnowledge(
     try {
       const focus = (opts.focusText ?? '').trim().slice(-FOCUS_MAX_CHARS)
       const texts = focus && focus !== query ? [query, focus] : [query]
-      const vectors = await embedTexts(config.embeddings, texts)
+      const vectors = await embedTexts(config.embeddings, texts, { task: 'query' })
       const lists = await Promise.all(
         vectors.map(async (vector) => {
           if (!vector) return [] as MatchRow[]
@@ -185,6 +189,20 @@ export async function retrieveKnowledge(
   }
 
   return fuseRankings(rankings).slice(0, k)
+}
+
+/** The document's title, or null when it cannot be read. Never throws. */
+async function documentTitle(db: SupabaseClient, documentId: string): Promise<string | null> {
+  try {
+    const { data } = await db
+      .from('ai_knowledge_documents')
+      .select('title')
+      .eq('id', documentId)
+      .maybeSingle()
+    return typeof data?.title === 'string' ? data.title : null
+  } catch {
+    return null
+  }
 }
 
 /** Reciprocal-rank fusion over ordered lists of rows; returns contents. */

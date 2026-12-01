@@ -106,7 +106,8 @@ export async function indexDocument(
   db: SupabaseClient,
   accountId: string,
   documentId: string,
-  content: string
+  content: string,
+  title?: string | null
 ): Promise<IndexOutcome> {
   const { settings, corrupt } = await loadEmbeddingsSettings(db, accountId);
   try {
@@ -115,7 +116,8 @@ export async function indexDocument(
       accountId,
       { embeddings: settings },
       documentId,
-      content
+      content,
+      title === undefined ? {} : { title }
     );
     if (result.keywordOnly) {
       const reason =

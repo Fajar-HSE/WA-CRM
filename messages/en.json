@@ -2323,6 +2323,8 @@
       "emptyDesc": "It uses your knowledge base and behaves exactly like the auto-reply bot — including handoff.",
       "goToSetup": "Not set up yet? Go to Setup",
       "handoff": "Would hand off to a human here",
+      "sources": "Knowledge-base excerpts used ({count})",
+      "noSources": "No knowledge-base excerpt matched this question",
       "thinking": "Thinking…",
       "placeholder": "Type a customer message…",
       "notConfigured": "No agent configured yet — finish Setup first.",

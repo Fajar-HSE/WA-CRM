@@ -80,13 +80,13 @@ describe('PATCH /api/v1/knowledge/{id}', () => {
     expect(state.scopes).toEqual(['knowledge:write']);
   });
 
-  it('a title-only change does not re-index', async () => {
+  it('a title-only change re-indexes the stored content, because the title is part of each chunk', async () => {
     const res = await patch(ID, { title: 'Judul Baru' });
     expect(res.status).toBe(200);
     const { data } = await res.json();
     expect(data.title).toBe('Judul Baru');
-    expect(data).not.toHaveProperty('index_status');
-    expect(state.ingest).not.toHaveBeenCalled();
+    expect(state.ingest).toHaveBeenCalledTimes(1);
+    expect(state.ingest.mock.calls[0][5]).toEqual({ title: 'Judul Baru' });
   });
 
   it('400s on an empty body, blank fields, or non-object body', async () => {

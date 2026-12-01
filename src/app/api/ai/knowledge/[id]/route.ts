@@ -71,7 +71,7 @@ export async function PATCH(request: Request, { params }: Params) {
       .update(update)
       .eq('account_id', accountId)
       .eq('id', id)
-      .select('id')
+      .select('id, content')
       .maybeSingle()
     if (error) {
       console.error('[ai/knowledge/[id] PATCH] error:', error)
@@ -79,14 +79,16 @@ export async function PATCH(request: Request, { params }: Params) {
     }
     if (!updated) return NextResponse.json({ error: t('common.notFound') }, { status: 404 })
 
-    if (content !== undefined) {
+    // The title is part of every chunk, so a new title re-indexes too.
+    if (content !== undefined || title !== undefined) {
+      const indexContent = content ?? (updated.content as string)
       const { settings: embeddings, corrupt } = await loadEmbeddingsSettings(
         supabase,
         accountId,
       )
       let ingest: IngestResult
       try {
-        ingest = await ingestDocument(supabase, accountId, { embeddings }, id, content)
+        ingest = await ingestDocument(supabase, accountId, { embeddings }, id, indexContent)
       } catch (err) {
         const message = err instanceof AiError ? err.message : t('ai.knowledge.indexingFailed')
         console.error('[ai/knowledge/[id] PATCH] ingest error:', err)

@@ -63,7 +63,8 @@ describe('POST /api/v1/knowledge', () => {
       'acct-1',
       { embeddings: null },
       data.id,
-      'Isi dokumen'
+      'Isi dokumen',
+      { title: expect.any(String) }
     );
   });
 

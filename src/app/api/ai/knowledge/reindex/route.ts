@@ -49,7 +49,7 @@ export async function POST(request?: Request) {
 
     const { data: allDocs, error } = await supabase
       .from('ai_knowledge_documents')
-      .select('id, content')
+      .select('id, title, content')
       .eq('account_id', accountId)
     if (error) {
       console.error('[ai/knowledge/reindex] fetch error:', error)
@@ -118,7 +118,7 @@ export async function POST(request?: Request) {
       }
       if (embeddings && reindexed + failed.length > 0) await sleep(PAUSE_BETWEEN_DOCS_MS)
       try {
-        const result = await ingestDocument(supabase, accountId, { embeddings }, doc.id, doc.content)
+        const result = await ingestDocument(supabase, accountId, { embeddings }, doc.id, doc.content, { title: doc.title })
         reindexed += 1
         if (result.keywordOnly) {
           keywordOnly.push(doc.id)

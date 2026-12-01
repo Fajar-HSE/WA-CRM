@@ -219,7 +219,7 @@ describe('ingestDocument', () => {
       expect(state.events).toEqual([])
       throw new Error('timeout')
     })
-    await ingestDocument(db, 'acct', { embeddings: { apiKey: 'sk-x', baseUrl: null, model: null, dimensions: null } }, 'doc-1', 'hello world')
+    await ingestDocument(db, 'acct', { embeddings: { apiKey: 'sk-x', baseUrl: null, model: null, dimensions: null } }, 'doc-1', 'hello world', { title: null })
     expect(state.events).toEqual(['list', 'insert', 'delete'])
   })
 
@@ -254,5 +254,45 @@ describe('fuseRankings', () => {
   it('keeps list order on ties and handles empty input', () => {
     expect(fuseRankings([])).toEqual([])
     expect(fuseRankings([[{ id: 'a', content: 'A' }, { id: 'b', content: 'B' }]])).toEqual(['A', 'B'])
+  })
+})
+
+describe('ingestDocument title context', () => {
+  const EMB = { embeddings: { apiKey: 'sk-x', baseUrl: null, model: null, dimensions: null } }
+
+  it('puts the document title in front of every chunk, for the vector and the stored text', async () => {
+    const { db, state } = makeDb()
+    await ingestDocument(db, 'acct', EMB, 'doc-1', 'Isi satu\n\nIsi dua', { title: 'Skema Operator Utama GIS' })
+    const texts = (h.embedTexts.mock.calls[0][1] as string[])
+    expect(texts.every((t) => t.startsWith('Skema Operator Utama GIS\n\n'))).toBe(true)
+    expect(h.embedTexts.mock.calls[0][2]).toEqual({ task: 'passage' })
+    expect((state.inserted ?? []).every((r) => String(r.content).startsWith('Skema Operator Utama GIS'))).toBe(true)
+  })
+
+  it('reads the title from the database when the caller does not pass one', async () => {
+    const { db, state } = makeDb()
+    ;(db as unknown as { from: (t: string) => unknown }).from = (table: string) => {
+      if (table === 'ai_knowledge_documents') {
+        return {
+          select: () => ({
+            eq: () => ({ maybeSingle: async () => ({ data: { title: 'Judul DB' }, error: null }) }),
+          }),
+        }
+      }
+      return makeDb().db.from(table)
+    }
+    void state
+    await ingestDocument(db, 'acct', { embeddings: null }, 'doc-1', 'isi')
+    // no throw is enough here: embeddings are off, the title lookup must just work
+  })
+
+  it('adds no prefix when there is no title or the chunk already starts with it', async () => {
+    const a = makeDb()
+    await ingestDocument(a.db, 'acct', EMB, 'doc-1', 'isi', { title: null })
+    expect(h.embedTexts.mock.calls[0][1]).toEqual(['isi'])
+    const b = makeDb()
+    h.embedTexts.mockClear()
+    await ingestDocument(b.db, 'acct', EMB, 'doc-1', 'Judul X\n\nisi', { title: 'judul x' })
+    expect(h.embedTexts.mock.calls[0][1]).toEqual(['Judul X\n\nisi'])
   })
 })

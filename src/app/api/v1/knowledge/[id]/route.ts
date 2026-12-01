@@ -89,10 +89,14 @@ export async function PATCH(request: Request, { params }: Params) {
     }
     if (!data) return NOT_FOUND();
 
-    const outcome =
-      content !== undefined
-        ? await indexDocument(ctx.supabase, ctx.accountId, id, content)
-        : undefined;
+    // The title is part of every chunk, so a new title re-indexes too.
+    const outcome = await indexDocument(
+      ctx.supabase,
+      ctx.accountId,
+      id,
+      content ?? (data as KnowledgeRow & { content: string }).content,
+      (data as KnowledgeRow).title
+    );
     return ok({ ...serializeKnowledge(data as KnowledgeRow), ...(outcome ?? {}) });
   } catch (err) {
     return toApiErrorResponse(err);

@@ -43,3 +43,18 @@ drops the fixed-size HNSW index, and rewrites `match_ai_knowledge_semantic` to
 compare only vectors of the same size. The app keeps working if the code is
 deployed before the migration (it falls back to the old columns); apply the
 migration before saving a custom provider.
+
+## How documents are cut and searched
+
+- A document is cut into chunks of at most 1200 characters, by paragraph. A paragraph that is too long is cut between lines (a list of items is never cut in the middle of an item).
+- Every chunk starts with its document's **title**, both in the stored text and in the vector. A chunk such as a list of units therefore says which scheme it belongs to. Renaming a document re-indexes it.
+- With Jina v3 models, document chunks are embedded with `task: retrieval.passage` and questions with `task: retrieval.query` (other providers do not get the field).
+- A question is searched three ways and the rankings are fused: meaning of the recent customer messages, meaning of the latest message alone, and keywords. The excerpts that rank well in several of them go first.
+- **After upgrading to this version, click Reindex once** so existing documents get the title and the passage vectors. Until then they still work, with the older quality.
+
+## Writing documents the search can use
+
+- One topic per document, with a title that names the topic (for example the scheme name).
+- Put facts that customers ask together with the thing they belong to. If a question is usually "unit list **and** SKKNI number", write the SKKNI number inside the same document as the unit list. A fact that lives only in another document cannot be found when the question is about the first one.
+- In Settings → AI agents → Playground, the "Knowledge-base excerpts used" line under each answer shows exactly what the agent was given.
+

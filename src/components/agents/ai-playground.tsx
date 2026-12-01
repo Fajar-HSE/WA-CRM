@@ -12,6 +12,8 @@ interface Turn {
   content: string;
   /** assistant-only: the agent signalled a human handoff on this turn. */
   handoff?: boolean;
+  /** assistant-only: knowledge-base excerpts the agent was given. */
+  sources?: string[];
 }
 
 export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
@@ -63,6 +65,9 @@ export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
               ? data.reply
               : '',
           handoff: Boolean(data.handoff),
+          sources: Array.isArray(data.sources)
+            ? data.sources.filter((s: unknown): s is string => typeof s === 'string')
+            : undefined,
         },
       ]);
     } catch {
@@ -155,6 +160,24 @@ export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
                   <UserCircle2 className="h-3.5 w-3.5" />
                   {t('handoff')}
                 </p>
+              )}
+              {turn.role === 'assistant' && turn.sources && (
+                <details className="mt-1.5 border-t border-border/50 pt-1.5 text-xs text-muted-foreground">
+                  <summary className="cursor-pointer select-none">
+                    {turn.sources.length > 0
+                      ? t('sources', { count: turn.sources.length })
+                      : t('noSources')}
+                  </summary>
+                  {turn.sources.length > 0 && (
+                    <ol className="mt-1 list-decimal space-y-1 pl-4">
+                      {turn.sources.map((s, n) => (
+                        <li key={n} className="break-words">
+                          {s}
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </details>
               )}
             </div>
             {turn.role === 'user' && (

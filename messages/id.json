@@ -2308,6 +2308,8 @@
       "emptyDesc": "Agen memakai basis pengetahuan Anda dan bekerja persis seperti bot balas otomatis, termasuk serah terima ke manusia.",
       "goToSetup": "Belum disiapkan? Buka Pengaturan",
       "handoff": "Di sini percakapan akan diserahkan ke manusia",
+      "sources": "Potongan KB yang dipakai ({count})",
+      "noSources": "Tidak ada potongan KB yang cocok dengan pertanyaan ini",
       "thinking": "Berpikir…",
       "placeholder": "Ketik pesan pelanggan…",
       "notConfigured": "Belum ada agen yang diatur. Selesaikan Pengaturan dulu.",

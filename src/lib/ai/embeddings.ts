@@ -39,6 +39,30 @@ export interface EmbeddingsSettings {
   dimensions: number | null
 }
 
+/** What a vector is for: a stored document passage, or a search query. */
+export type EmbeddingTask = 'query' | 'passage'
+
+/**
+ * Jina's v3 models make better vectors when told whether the text is a
+ * search query or a stored passage (an asymmetric retrieval model). Other
+ * providers ignore or reject unknown fields, so this is sent to Jina only.
+ */
+export function jinaTaskFor(
+  endpoint: string,
+  model: string,
+  task: EmbeddingTask | undefined,
+): string | null {
+  if (!task) return null
+  let host = ''
+  try {
+    host = new URL(endpoint).hostname
+  } catch {
+    return null
+  }
+  if (host !== 'api.jina.ai' || !/^jina-embeddings-v3/i.test(model)) return null
+  return task === 'query' ? 'retrieval.query' : 'retrieval.passage'
+}
+
 const RETRYABLE_STATUS = new Set([429, 503])
 const MAX_RETRIES = 3
 const MAX_RETRY_WAIT_MS = 10_000
@@ -89,6 +113,7 @@ export function toVectorLiteral(embedding: number[]): string {
 export async function embedTexts(
   settings: EmbeddingsSettings,
   inputs: string[],
+  opts: { task?: EmbeddingTask } = {},
 ): Promise<number[][]> {
   if (inputs.length === 0) return []
   const timeoutMs = aiRequestTimeoutMs()
@@ -127,6 +152,8 @@ export async function embedTexts(
 
     const body: Record<string, unknown> = { model, input: batch }
     if (settings.dimensions) body.dimensions = settings.dimensions
+    const jinaTask = jinaTaskFor(endpoint, model, opts.task)
+    if (jinaTask) body.task = jinaTask
 
     let res: Response
     for (let attempt = 0; ; attempt++) {

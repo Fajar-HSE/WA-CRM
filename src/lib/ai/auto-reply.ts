@@ -8,6 +8,7 @@ import { buildSystemPrompt } from './defaults'
 import { buildHandoffSummary } from './handoff'
 import { logAiUsage } from './usage'
 import { knowledgeQuery, latestUserMessage } from './query'
+import { recordKbGap } from './kb-gaps'
 import {
   engineSendText,
   loadAccountMetaCredentials,
@@ -167,6 +168,9 @@ export async function dispatchInboundToAiReply(
       // and (c) leave a short internal note so whoever picks it up has
       // context. Assigning fires the `on_conversation_assigned` trigger,
       // which notifies the agent.
+      // Note the question: it shows the admin which topics the knowledge
+      // base still lacks (Settings → AI agents → Unanswered questions).
+      await recordKbGap(accountId, latestUserMessage(messages), knowledge.length)
       const summary = buildHandoffSummary({
         messages,
         replyCount: conv.ai_reply_count ?? 0,

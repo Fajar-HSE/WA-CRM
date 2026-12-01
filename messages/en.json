@@ -2025,6 +2025,17 @@
       "loadFailed": "Couldn't load the reply time target"
     },
     "aiConfig": {
+      "kbGaps": {
+        "title": "Unanswered questions",
+        "description": "The customer's last question when the bot replied automatically and then handed over to a human. Add knowledge-base documents for topics that keep coming up. Phone numbers, e-mail addresses and keys are masked.",
+        "loading": "Loading…",
+        "empty": "None yet. Questions the bot could not answer will show up here.",
+        "meta": "{count} times · {excerpts} KB excerpts matched · last {when}",
+        "done": "Added to the KB",
+        "delete": "Delete",
+        "loadFailed": "Could not load the list.",
+        "actionFailed": "The action failed. Try again."
+      },
       "title": "Agent setup",
       "description": "Bring your own OpenAI, Anthropic, or OpenAI-compatible API key. Kompeten CRM calls the provider directly with your key — no per-seat AI fees, and your data stays yours. This powers AI-drafted replies in the inbox, the auto-reply bot, and the Playground.",
       "adminOnlyConfig": "Only admins and owners can change the AI configuration.",
@@ -2807,6 +2818,11 @@
       "enterApiKey": "Enter an API key to test.",
       "validateFailed": "Could not validate the API key.",
       "loadUsageFailed": "Failed to load usage",
+      "kbGaps": {
+        "loadFailed": "Could not load the unanswered questions.",
+        "invalid": "Invalid request.",
+        "actionFailed": "The action failed."
+      },
       "knowledge": {
         "loadDocFailed": "Failed to load document",
         "nothingToUpdate": "Nothing to update",

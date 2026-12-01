@@ -2025,6 +2025,17 @@
       "loadFailed": "Target waktu balasan tidak dapat dimuat"
     },
     "aiConfig": {
+      "kbGaps": {
+        "title": "Pertanyaan yang belum terjawab",
+        "description": "Pertanyaan terakhir pelanggan saat bot membalas otomatis lalu menyerahkan ke manusia. Tambahkan dokumen KB untuk topik yang sering muncul. Nomor telepon, email, dan kunci disamarkan.",
+        "loading": "Memuat…",
+        "empty": "Belum ada. Pertanyaan yang tidak bisa dijawab bot akan muncul di sini.",
+        "meta": "{count} kali · {excerpts} potongan KB cocok · terakhir {when}",
+        "done": "Sudah ditambahkan ke KB",
+        "delete": "Hapus",
+        "loadFailed": "Daftar gagal dimuat.",
+        "actionFailed": "Aksi gagal. Coba lagi."
+      },
       "title": "Pengaturan agen",
       "description": "Gunakan kunci API OpenAI, Anthropic, atau yang kompatibel dengan OpenAI milik Anda sendiri. Kompeten CRM memanggil penyedia langsung dengan kunci Anda, tanpa biaya AI per pengguna, dan data tetap milik Anda. Ini menjalankan draf balasan AI di kotak masuk, bot balas otomatis, dan Playground.",
       "adminOnlyConfig": "Hanya admin dan pemilik yang dapat mengubah konfigurasi AI.",
@@ -2807,6 +2818,11 @@
       "enterApiKey": "Masukkan kunci API untuk menguji.",
       "validateFailed": "Kunci API tidak dapat divalidasi.",
       "loadUsageFailed": "Gagal memuat penggunaan",
+      "kbGaps": {
+        "loadFailed": "Daftar pertanyaan gagal dimuat.",
+        "invalid": "Permintaan tidak valid.",
+        "actionFailed": "Aksi gagal."
+      },
       "knowledge": {
         "loadDocFailed": "Gagal memuat dokumen",
         "nothingToUpdate": "Tidak ada yang diperbarui",

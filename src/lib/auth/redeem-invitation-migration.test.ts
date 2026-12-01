@@ -22,6 +22,8 @@ const tablesWithoutDomainData = new Set([
   // Diagnostic notes about app problems, not customer or business data.
   // They go away with the account (ON DELETE CASCADE).
   "error_logs",
+  // Notes of questions the knowledge base could not answer, not business data.
+  "ai_kb_gaps",
 ]);
 
 function accountScopedTables(): Set<string> {

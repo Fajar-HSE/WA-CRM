@@ -6,6 +6,7 @@ const h = vi.hoisted(() => ({
   loadAiConfig: vi.fn(),
   buildConversationContext: vi.fn(),
   retrieveKnowledge: vi.fn(),
+  recordKbGap: vi.fn(),
   generateReply: vi.fn(),
   engineSendText: vi.fn(),
   loadAccountMetaCredentials: vi.fn(),
@@ -24,6 +25,7 @@ const h = vi.hoisted(() => ({
 vi.mock('./config', () => ({ loadAiConfig: h.loadAiConfig }))
 vi.mock('./context', () => ({ buildConversationContext: h.buildConversationContext }))
 vi.mock('./knowledge', () => ({ retrieveKnowledge: h.retrieveKnowledge }))
+vi.mock('./kb-gaps', () => ({ recordKbGap: h.recordKbGap }))
 vi.mock('./generate', () => ({ generateReply: h.generateReply }))
 vi.mock('@/lib/flows/meta-send', () => ({
   engineSendText: h.engineSendText,
@@ -324,6 +326,21 @@ describe('dispatchInboundToAiReply — handoff', () => {
     )
     // No handoff target configured → conversation left unassigned.
     expect(h.state.updatePayload).not.toHaveProperty('assigned_agent_id')
+  })
+
+  it('notes the customer question as a knowledge-base gap on handoff, with the excerpt count', async () => {
+    h.retrieveKnowledge.mockResolvedValue(['a', 'b'])
+    h.generateReply.mockResolvedValue({ text: '', handoff: true })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.recordKbGap).toHaveBeenCalledTimes(1)
+    expect(h.recordKbGap.mock.calls[0][0]).toBe(ARGS.accountId)
+    expect(typeof h.recordKbGap.mock.calls[0][1]).toBe('string')
+    expect(h.recordKbGap.mock.calls[0][2]).toBe(2)
+  })
+
+  it('does not note a gap when the bot answers', async () => {
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.recordKbGap).not.toHaveBeenCalled()
   })
 
   it('routes to the configured handoff agent on handoff', async () => {

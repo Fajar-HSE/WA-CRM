@@ -9,6 +9,8 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Reply to WhatsApp groups** (WAHA): agents and above can answer a monitored group from the Grup page, with a quote of the message being answered. Text only, from the linked number. Viewers still see the thread read-only.
 - **Faster Grup page**: the group list refreshes every 10 seconds while the tab is open (it was 30) and when you return to the tab; a thread reloads only when it has a new message.
 - **Unread marker for groups**: a dot on Grup in the sidebar and next to each group with new messages. It is kept per browser.
+- **Gemini embeddings**: replies from Gemini's OpenAI-compatible endpoint, which leave out the index of the first vector, are no longer rejected. If documents show keyword search only, run **Reindex** after updating.
+- **Security update**: Next.js 16.3.8 → 16.4.6.
 
 No migration required.
 

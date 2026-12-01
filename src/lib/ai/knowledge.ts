@@ -105,6 +105,8 @@ export async function ingestDocument(
 
 /** Reciprocal-rank-fusion constant: higher = flatter weighting of ranks. */
 const RRF_K = 60
+/** Longest a question's embedding may take before keyword search takes over. */
+const QUERY_EMBED_TIMEOUT_MS = 8_000
 /** Cap on the "focus" (latest customer message) query, in characters. */
 const FOCUS_MAX_CHARS = 500
 
@@ -155,7 +157,13 @@ export async function retrieveKnowledge(
     try {
       const focus = (opts.focusText ?? '').trim().slice(-FOCUS_MAX_CHARS)
       const texts = focus && focus !== query ? [query, focus] : [query]
-      const vectors = await embedTexts(config.embeddings, texts, { task: 'query' })
+      const vectors = await embedTexts(config.embeddings, texts, {
+        task: 'query',
+        // A customer is waiting: one quick retry at most, never the full
+        // chat timeout, then fall back to keyword search.
+        maxRetries: 1,
+        timeoutMs: QUERY_EMBED_TIMEOUT_MS,
+      })
       const lists = await Promise.all(
         vectors.map(async (vector) => {
           if (!vector) return [] as MatchRow[]

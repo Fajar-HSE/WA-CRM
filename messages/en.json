@@ -2324,6 +2324,7 @@
       "goToSetup": "Not set up yet? Go to Setup",
       "handoff": "Would hand off to a human here",
       "sources": "Knowledge-base excerpts used ({count})",
+      "timings": "Time: knowledge-base search {kb}s, model answer {ai}s",
       "noSources": "No knowledge-base excerpt matched this question",
       "thinking": "Thinking…",
       "placeholder": "Type a customer message…",

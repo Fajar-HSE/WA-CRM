@@ -2324,6 +2324,7 @@
       "goToSetup": "Belum disiapkan? Buka Pengaturan",
       "handoff": "Di sini percakapan akan diserahkan ke manusia",
       "sources": "Potongan KB yang dipakai ({count})",
+      "timings": "Waktu: pencarian KB {kb} dtk, jawaban model {ai} dtk",
       "noSources": "Tidak ada potongan KB yang cocok dengan pertanyaan ini",
       "thinking": "Berpikir…",
       "placeholder": "Ketik pesan pelanggan…",

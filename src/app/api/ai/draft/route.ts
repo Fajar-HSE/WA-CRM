@@ -12,6 +12,8 @@ import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { AiError } from '@/lib/ai/types'
 import { getT } from '@/lib/i18n/translate'
 
+export const maxDuration = 60
+
 const t = getT('Api')
 
 /**

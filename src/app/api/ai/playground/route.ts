@@ -11,6 +11,9 @@ import { getT } from '@/lib/i18n/translate'
 
 const t = getT('Api')
 
+// Retrieval + the model call can take a while on a slow provider.
+export const maxDuration = 60
+
 // Keep the tested transcript bounded, mirroring the live context window.
 const MAX_TURNS = 20
 
@@ -75,6 +78,7 @@ export async function POST(request: Request) {
       )
     }
 
+    const kbStart = Date.now()
     const knowledge = await retrieveKnowledge(
       supabase,
       accountId,
@@ -89,11 +93,14 @@ export async function POST(request: Request) {
       knowledge,
     })
 
+    const aiStart = Date.now()
+    const kbMs = aiStart - kbStart
     const { text, handoff } = await generateReply({ config, systemPrompt, messages })
+    const aiMs = Date.now() - aiStart
     // What the agent was given from the knowledge base, shortened, so the
     // admin can see why it answered (or handed off) the way it did.
     const sources = knowledge.map((k) => k.replace(/\s+/g, ' ').trim().slice(0, 220))
-    return NextResponse.json({ reply: text, handoff, sources })
+    return NextResponse.json({ reply: text, handoff, sources, timings: { kb_ms: kbMs, ai_ms: aiMs } })
   } catch (err) {
     if (err instanceof AiError) {
       return NextResponse.json(

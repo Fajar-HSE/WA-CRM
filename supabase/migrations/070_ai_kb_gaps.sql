@@ -1,5 +1,5 @@
 -- ============================================================
--- 069_ai_kb_gaps.sql — questions the knowledge base could not answer
+-- 070_ai_kb_gaps.sql — questions the knowledge base could not answer
 --
 -- When the auto-reply bot hands a conversation to a human, the customer's
 -- last question is noted here (shortened; keys, e-mails and long numbers

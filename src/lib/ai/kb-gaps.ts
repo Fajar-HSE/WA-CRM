@@ -4,7 +4,7 @@ import { scrubText } from '@/lib/logging/sanitize'
 
 // ============================================================
 // Knowledge-base gaps: when the auto-reply bot hands a conversation to a
-// human, the customer's last question is noted (migration 069) so an admin
+// human, the customer's last question is noted (migration 070) so an admin
 // can see which topics the knowledge base still lacks.
 //
 // Privacy: only the one question, cut to 200 characters, with keys,

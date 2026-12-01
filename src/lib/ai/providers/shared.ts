@@ -77,15 +77,19 @@ export async function providerHttpError(
   const code =
     status === 401 || status === 403
       ? 'invalid_key'
-      : status === 429
-        ? 'rate_limited'
-        : 'provider_error'
+      : status === 402
+        ? 'payment_required'
+        : status === 429
+          ? 'rate_limited'
+          : 'provider_error'
   const base =
     code === 'invalid_key'
-      ? t('ai.invalidKey', { provider })
-      : code === 'rate_limited'
-        ? t('ai.rateLimited', { provider })
-        : t('ai.apiError', { provider, status: String(status) })
+      ? t('ai.invalidKey', { provider, status: String(status) })
+      : code === 'payment_required'
+        ? t('ai.paymentRequired', { provider })
+        : code === 'rate_limited'
+          ? t('ai.rateLimited', { provider })
+          : t('ai.apiError', { provider, status: String(status) })
 
   return new AiError(detail ? `${base}: ${detail}` : base, {
     code,

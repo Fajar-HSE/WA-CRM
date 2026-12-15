@@ -171,7 +171,7 @@
     );
     pusat.forEach(([cx, cy]) => {
       p.push(
-        `<circle cx="${cx}" cy="${cy}" r="8" fill="#fff" stroke="#004b87" stroke-width="2"/><circle class="g-titik" cx="${cx}" cy="${cy}" r="3.6"/>`
+        `<circle cx="${cx}" cy="${cy}" r="8" fill="#fff" stroke="#123f2f" stroke-width="2"/><circle class="g-titik" cx="${cx}" cy="${cy}" r="3.6"/>`
       );
     });
     return p.join('');

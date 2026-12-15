@@ -75,7 +75,8 @@ Halaman ini tidak memuat angka, klaim, atau kutipan yang belum Anda berikan.
   membantu memilih skema.
 - **Kebijakan mengikuti lebih dari satu skema** dan **pengakuan unit antar
   skema**: sengaja tidak disebut.
-- **Logo dan warna**: logo adalah LSP Geospasial, warna memakai kit ICC
-  (navy `#004B87`, aksen oranye `#F47920` khusus tombol). Ganti di `site.css`
-  bila merek LSP berbeda.
+- **Logo dan warna**: logo adalah LSP Geospasial, warna bertema peta
+  topografi (hijau hutan `#123F2F`, kertas peta `#EDF0E1`, air `#1F7A84`
+  hanya di ilustrasi, aksen oranye `#FF8A1F` khusus tombol). Ubah di `:root`
+  `site.css`.
 - **Alamat kantor**: belum ada.

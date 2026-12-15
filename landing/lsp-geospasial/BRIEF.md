@@ -11,7 +11,7 @@ Halaman promosi pelatihan dan sertifikasi kompetensi GIS, empat skema.
 | Grafis    | Digambar dari kode (SVG dan CSS 3D), tanpa foto atau video                |
 | Isi       | Hanya data yang diberikan LSP. Tidak ada angka atau klaim yang dikarang   |
 | Gerak     | Terukur: animasi masuk dan hitung angka dari scroll-craft, ilustrasi diam |
-| Warna     | Navy kit ICC. Satu aksen oranye, khusus tombol CTA                        |
+| Warna     | Tema peta topografi: hijau hutan, kertas peta, air. Satu aksen oranye, khusus tombol CTA |
 
 ## Aturan penyusunan (dari pemilik)
 

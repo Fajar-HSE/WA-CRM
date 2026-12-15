@@ -1,6 +1,6 @@
 /* ==========================================================================
    LSP Geospasial. Mobile-first. Satu aksen (oranye) hanya untuk tombol CTA.
-   Warna lain: navy kit ICC, abu, biru muda. Engine scrollcraft.css tidak
+   Palet bertema peta topografi: hijau hutan, kertas peta, biru-hijau air. Engine scrollcraft.css tidak
    diubah; penyesuaian ada di sini.
    Urutan: dasar, header, tombol, hero, trust, solusi, manfaat, testimoni,
    faq, daftar, kolofon.
@@ -30,17 +30,19 @@
 }
 
 :root {
-  --navy: #004b87;
-  --oranye: #f47920; /* hanya untuk tombol CTA */
-  --oranye-hover: #ff9a52;
-  --biru-muda: #e8f2f8;
-  --abu-tua: #2d3436;
-  --abu: #4f5b5f;
-  --garis: #c9d6de;
+  --hutan: #123f2f; /* hijau hutan: tutupan lahan di peta */
+  --oranye: #ff8a1f; /* oranye patok survei, hanya untuk tombol CTA */
+  --oranye-hover: #ffa84d;
+  --kertas: #edf0e1; /* kertas peta */
+  --air: #1f7a84; /* biru-hijau air, hanya di ilustrasi */
+  --putih: #fbfaf4;
+  --abu-tua: #14201a;
+  --abu: #4a5850;
+  --garis: #cbd3c2;
   --galat: #ffd2cc;
 
-  --sc-canvas: #ffffff;
-  --sc-surface: var(--biru-muda);
+  --sc-canvas: #fbfaf4;
+  --sc-surface: var(--kertas);
   --sc-ink: var(--abu-tua);
   --sc-ink-soft: var(--abu);
   --sc-accent: var(--oranye);
@@ -72,7 +74,7 @@ html {
 }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--putih);
   color: var(--abu-tua);
   font-family: var(--sc-font-text);
   font-size: 1.0625rem;
@@ -83,7 +85,7 @@ h2,
 h3 {
   font-family: var(--sc-font-display);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--hutan);
   margin: 0;
   word-spacing: 0.06em;
   text-wrap: balance;
@@ -94,12 +96,12 @@ p {
   text-wrap: pretty;
 }
 a {
-  color: var(--navy);
+  color: var(--hutan);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 :focus-visible {
-  outline: 3px solid var(--navy);
+  outline: 3px solid var(--hutan);
   outline-offset: 3px;
 }
 .sr {
@@ -129,7 +131,7 @@ section {
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: #fff;
+  background: var(--putih);
   border-bottom: 1px solid var(--garis);
 }
 .atas__wrap {
@@ -192,7 +194,7 @@ section {
 
 /* ----------------------------------------------------------------- hero -- */
 .hero {
-  background: var(--navy);
+  background: var(--hutan);
   color: #fff;
   overflow: clip;
   padding-block: 3.5rem var(--jarak);
@@ -273,23 +275,23 @@ section {
   }
 }
 
-/* Kelas gambar di dalam SVG lapisan. Hanya navy dan putih. */
+/* Kelas gambar di dalam SVG lapisan. Hijau hutan, biru-hijau air, dan putih. */
 .g-raster {
-  fill: var(--navy);
+  fill: var(--hutan);
 }
 .g-kisi {
-  stroke: var(--navy);
+  stroke: var(--hutan);
   stroke-opacity: 0.28;
   stroke-width: 1;
   fill: none;
 }
 .g-tanda {
-  stroke: var(--navy);
+  stroke: var(--hutan);
   stroke-width: 2.5;
   fill: none;
 }
 .g-garis {
-  stroke: var(--navy);
+  stroke: var(--hutan);
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -301,38 +303,38 @@ section {
   stroke-linejoin: round;
 }
 .g-sungai {
-  stroke: var(--navy);
-  stroke-opacity: 0.2;
+  stroke: var(--air);
+  stroke-opacity: 0.55;
   fill: none;
   stroke-linecap: round;
 }
 .g-bidang {
   fill: none;
-  stroke: var(--navy);
+  stroke: var(--hutan);
   stroke-opacity: 0.7;
   stroke-width: 1.2;
 }
 .g-titik {
-  fill: var(--navy);
+  fill: var(--hutan);
 }
 .g-zona {
-  fill: var(--navy);
-  stroke: var(--navy);
+  fill: var(--air);
+  stroke: var(--air);
 }
 .g-pilih {
-  fill: var(--navy);
+  fill: var(--hutan);
   fill-opacity: 0.7;
-  stroke: var(--navy);
+  stroke: var(--hutan);
   stroke-width: 2.2;
 }
 .g-putus {
-  stroke: var(--navy);
+  stroke: var(--hutan);
   fill: none;
   stroke-dasharray: 6 6;
   stroke-width: 1.6;
 }
 .g-cek {
-  fill: var(--navy);
+  fill: var(--hutan);
 }
 .g-cekgaris {
   stroke: #fff;
@@ -342,7 +344,7 @@ section {
   stroke-linejoin: round;
 }
 .g-sudut {
-  stroke: var(--navy);
+  stroke: var(--hutan);
   stroke-width: 3;
   fill: none;
 }
@@ -372,7 +374,7 @@ section {
   align-items: baseline;
   gap: 1rem;
   padding-top: 1rem;
-  border-top: 2px solid var(--navy);
+  border-top: 2px solid var(--hutan);
 }
 .trust__angka dd {
   grid-column: 1;
@@ -383,7 +385,7 @@ section {
   font-size: 2.75rem;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--navy);
+  color: var(--hutan);
   font-variant-numeric: tabular-nums;
 }
 .trust__angka dt {
@@ -421,7 +423,7 @@ section {
 
 /* --------------------------------------------------------------- solusi -- */
 .solusi {
-  background: var(--biru-muda);
+  background: var(--kertas);
 }
 .solusi__wrap {
   display: grid;
@@ -437,7 +439,7 @@ section {
 }
 .solusi__jawab {
   font-weight: 600;
-  color: var(--navy);
+  color: var(--hutan);
 }
 @media (min-width: 960px) {
   .solusi__wrap {
@@ -453,11 +455,11 @@ section {
 
 /* Akordeon skema. */
 .skema {
-  border-top: 2px solid var(--navy);
+  border-top: 2px solid var(--hutan);
   background: transparent;
 }
 .skema:last-of-type {
-  border-bottom: 2px solid var(--navy);
+  border-bottom: 2px solid var(--hutan);
 }
 .skema__kepala,
 .bandingkan summary,
@@ -482,14 +484,14 @@ section {
   font-family: var(--sc-font-display);
   font-weight: 700;
   font-size: 1.5rem;
-  color: var(--navy);
+  color: var(--hutan);
 }
 .skema__nama {
   font-family: var(--sc-font-display);
   font-weight: 700;
   font-size: 1.2rem;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--hutan);
 }
 .skema__jumlah {
   font-family: var(--sc-font-display);
@@ -502,8 +504,8 @@ section {
   content: '';
   width: 0.65rem;
   height: 0.65rem;
-  border-right: 2.5px solid var(--navy);
-  border-bottom: 2.5px solid var(--navy);
+  border-right: 2.5px solid var(--hutan);
+  border-bottom: 2.5px solid var(--hutan);
   transform: rotate(45deg) translate(-2px, -2px);
   transition: transform 160ms ease-out;
   justify-self: end;
@@ -546,7 +548,7 @@ section {
   font-family: var(--sc-font-display);
   font-weight: 700;
   font-size: 0.8rem;
-  color: var(--navy);
+  color: var(--hutan);
 }
 .skema__aksi {
   margin-top: 0.25rem;
@@ -559,7 +561,7 @@ section {
 .bandingkan summary {
   font-family: var(--sc-font-display);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--hutan);
   text-decoration: underline;
   text-underline-offset: 4px;
   min-height: 2.75rem;
@@ -580,7 +582,7 @@ section {
 }
 .mx thead th {
   padding: 0.6rem 0.5rem;
-  background: var(--navy);
+  background: var(--hutan);
   color: #fff;
   font-family: var(--sc-font-display);
   font-weight: 700;
@@ -595,7 +597,7 @@ section {
   border-top: 1px solid var(--garis);
 }
 .mx tbody tr.mx__semua {
-  background: var(--biru-muda);
+  background: var(--kertas);
 }
 .mx tbody tr.mx__semua .unit__judul {
   font-weight: 700;
@@ -619,7 +621,7 @@ section {
   display: inline-block;
   width: 0.85rem;
   height: 0.85rem;
-  background: var(--navy);
+  background: var(--hutan);
   vertical-align: middle;
 }
 .bandingkan__catatan {
@@ -644,7 +646,7 @@ section {
   display: grid;
   gap: 0.5rem;
   padding-block: 1.75rem;
-  border-top: 2px solid var(--navy);
+  border-top: 2px solid var(--hutan);
 }
 .manfaat__daftar li::before {
   content: counter(m);
@@ -652,7 +654,7 @@ section {
   font-weight: 700;
   font-size: 3rem;
   line-height: 1;
-  color: var(--navy);
+  color: var(--hutan);
 }
 .manfaat__daftar h3 {
   font-size: 1.35rem;
@@ -679,7 +681,7 @@ section {
 
 /* ------------------------------------------------------------ testimoni -- */
 .testimoni {
-  background: var(--biru-muda);
+  background: var(--kertas);
 }
 .testimoni__wrap {
   display: grid;
@@ -701,7 +703,7 @@ section {
   max-width: none;
   font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
   line-height: 1.45;
-  color: var(--navy);
+  color: var(--hutan);
 }
 .kutip figcaption {
   margin-top: 1rem;
@@ -737,7 +739,7 @@ section {
   font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.3;
-  color: var(--navy);
+  color: var(--hutan);
 }
 .faq__daftar details > p {
   padding-bottom: 1rem;
@@ -764,7 +766,7 @@ section {
 
 /* --------------------------------------------------------------- daftar -- */
 .daftar {
-  background: var(--navy);
+  background: var(--hutan);
   color: #fff;
 }
 .daftar__wrap {
@@ -833,7 +835,7 @@ section {
 .pilih input:checked + span {
   background: #fff;
   border-color: #fff;
-  color: var(--navy);
+  color: var(--hutan);
 }
 .pilih input:focus-visible + span {
   outline: 3px solid #fff;
@@ -851,7 +853,7 @@ section {
   padding: 0.7rem 0.85rem;
   border: 2px solid #fff;
   border-radius: 2px;
-  background: #fff;
+  background: var(--putih);
   color: var(--abu-tua);
   font-family: var(--sc-font-text);
   font-size: 1rem; /* 16px: iOS tidak memperbesar layar saat fokus */
@@ -934,7 +936,7 @@ section {
 .kolofon__nama {
   font-weight: 700;
   font-size: 1rem;
-  color: var(--navy);
+  color: var(--hutan);
 }
 .kolofon__kontak {
   list-style: none;

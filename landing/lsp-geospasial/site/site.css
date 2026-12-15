@@ -54,6 +54,8 @@
   --sc-gutter: 1.25rem;
 
   --jarak: 5rem; /* py-20 */
+  --sudut: 1.25rem; /* foto dan panel */
+  --sudut-kecil: 0.5rem; /* tombol dan isian */
   --header-h: 4.25rem;
 }
 @media (min-width: 700px) {
@@ -155,7 +157,7 @@ section {
   min-height: 3rem;
   padding: 0.8rem 1.6rem;
   border: 2px solid var(--oranye);
-  border-radius: 2px;
+  border-radius: var(--sudut-kecil);
   background: var(--oranye);
   color: var(--abu-tua);
   font-family: var(--sc-font-display);
@@ -228,6 +230,7 @@ section {
   aspect-ratio: 5 / 4;
   overflow: clip;
   background: var(--hutan);
+  border-radius: 0 0 var(--sudut) var(--sudut);
 }
 .hero__gambar {
   position: absolute;
@@ -296,6 +299,7 @@ section {
     height: clamp(26rem, 80%, 44rem);
     margin: 0;
     aspect-ratio: auto;
+    border-radius: calc(var(--sudut) * 1.5) 0 0 calc(var(--sudut) * 1.5);
   }
   .hero__gambar {
     object-position: 50% 60%;
@@ -525,6 +529,7 @@ section {
   aspect-ratio: 16 / 9;
   overflow: clip;
   background: var(--hutan);
+  border-radius: var(--sudut);
 }
 .solusi__bingkai img {
   display: block;
@@ -1014,6 +1019,7 @@ section {
   padding: 1.5rem;
   background: var(--hutan);
   border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: var(--sudut);
 }
 @media (min-width: 700px) {
   .form {
@@ -1055,7 +1061,7 @@ section {
   justify-content: center;
   min-height: 3rem;
   border: 2px solid rgb(255 255 255 / 0.7);
-  border-radius: 2px;
+  border-radius: var(--sudut-kecil);
   font-family: var(--sc-font-display);
   font-weight: 700;
   cursor: pointer;
@@ -1080,7 +1086,7 @@ section {
   min-height: 3rem;
   padding: 0.7rem 0.85rem;
   border: 2px solid #fff;
-  border-radius: 2px;
+  border-radius: var(--sudut-kecil);
   background: var(--putih);
   color: var(--abu-tua);
   font-family: var(--sc-font-text);

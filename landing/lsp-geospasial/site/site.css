@@ -143,7 +143,7 @@ section {
 }
 .atas__logo img {
   display: block;
-  height: 3rem;
+  height: 2.6rem;
   width: auto;
 }
 
@@ -173,6 +173,11 @@ section {
 .tombol:active {
   transform: translateY(1px);
 }
+.tombol[data-sc-magnet] {
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out;
+}
 .tombol[disabled] {
   opacity: 0.6;
   cursor: progress;
@@ -193,20 +198,61 @@ section {
 }
 
 /* ----------------------------------------------------------------- hero -- */
+/* Tiga bidang dengan kecepatan beda: kontur hijau (jauh), foto (tengah),
+   kontur putih (dekat, hanya di langit-langit foto). */
 .hero {
-  background: var(--hutan);
-  color: #fff;
+  position: relative;
   overflow: clip;
-  padding-block: 3.5rem var(--jarak);
+  background: var(--kertas);
+  padding-block: 0 var(--jarak);
+}
+.hero__kontur {
+  position: absolute;
+  left: -5%;
+  top: -15%;
+  width: 110%;
+  height: 130%;
+  max-width: none;
+  opacity: 0.22;
+  pointer-events: none;
 }
 .hero__wrap {
+  position: relative;
   display: grid;
-  gap: 2rem;
-  align-items: center;
+  gap: 2.25rem;
+}
+.hero__foto {
+  order: -1;
+  position: relative;
+  margin: 0 calc(var(--sc-gutter) * -1);
+  aspect-ratio: 5 / 4;
+  overflow: clip;
+  background: var(--hutan);
+}
+.hero__gambar {
+  position: absolute;
+  left: 0;
+  top: -24px;
+  width: 100%;
+  height: calc(100% + 48px);
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 80%;
+}
+.hero__kontur-dekat {
+  position: absolute;
+  left: 0;
+  top: -60px;
+  width: 100%;
+  height: calc(100% + 120px);
+  max-width: none;
+  opacity: 0.95;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 40%);
+  mask-image: linear-gradient(to bottom, #000 0, transparent 40%);
 }
 .hero__h {
-  color: #fff;
-  font-size: clamp(2.25rem, 1.5rem + 3.6vw, 4.25rem);
+  font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4.25rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
   max-width: 14ch;
@@ -223,22 +269,46 @@ section {
   margin-top: 0.9rem;
   font-family: var(--sc-font-display);
   font-size: 0.9rem;
+  color: var(--abu);
 }
 @media (min-width: 960px) {
   .hero {
-    padding-block: 5rem var(--jarak);
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    align-items: center;
+    padding-block: 3rem;
   }
   .hero__wrap {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 3rem;
+    position: static;
+    width: 100%;
+  }
+  .hero__teks {
+    max-width: 30rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero__foto {
+    order: 0;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 58%;
+    height: clamp(26rem, 80%, 44rem);
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  .hero__gambar {
+    object-position: 50% 60%;
   }
 }
 
-/* Tumpukan lapisan peta: ilustrasi diam, empat lapis dalam 3D. */
+/* Tumpukan lembar peta: empat lembar, satu per skema. Merenggang saat section
+   trust masuk layar. Gerak itu dibaca dari --sc-p milik section. */
 .tumpuk {
-  --zs: 40px;
+  --sp: clamp(0, calc((var(--sc-p, 0.5) - 0.06) * 2.6), 1);
+  --zs: calc(6px + var(--sp) * 36px);
   position: relative;
-  width: min(100%, 22rem);
+  width: min(100%, 20rem);
   aspect-ratio: 1 / 1;
   margin-inline: auto;
   perspective: 2400px;
@@ -258,8 +328,8 @@ section {
 .lapis__alas {
   position: absolute;
   inset: 0;
-  background: rgb(255 255 255 / 0.94);
-  border: 1.5px solid #fff;
+  background: var(--kertas);
+  border: 1.5px solid var(--hutan);
 }
 .lapis__svg {
   position: absolute;
@@ -270,8 +340,8 @@ section {
 }
 @media (min-width: 960px) {
   .tumpuk {
-    --zs: 52px;
-    width: min(100%, 30rem);
+    --zs: calc(8px + var(--sp) * 48px);
+    width: min(100%, 28rem);
   }
 }
 
@@ -351,16 +421,20 @@ section {
 
 /* ---------------------------------------------------------------- trust -- */
 .trust {
-  padding-block: 3rem;
+  background: var(--putih);
   border-bottom: 1px solid var(--garis);
 }
 .trust__wrap {
   display: grid;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: center;
 }
+.trust__isi {
+  display: grid;
+  gap: 2rem;
+}
 .trust__logo {
-  width: 12rem;
+  width: 11rem;
   height: auto;
 }
 .trust__angka {
@@ -398,8 +472,11 @@ section {
 }
 @media (min-width: 960px) {
   .trust__wrap {
-    grid-template-columns: auto 1fr;
-    gap: 4rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 5rem;
+  }
+  .trust__logo {
+    width: 13rem;
   }
   .trust__angka {
     grid-template-columns: repeat(3, 1fr);
@@ -440,6 +517,26 @@ section {
 .solusi__jawab {
   font-weight: 600;
   color: var(--hutan);
+}
+.solusi__foto {
+  margin: 0 0 2.5rem;
+}
+.solusi__bingkai {
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  background: var(--hutan);
+}
+.solusi__bingkai img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.solusi__foto figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--sc-font-display);
+  font-size: 0.85rem;
+  color: var(--abu);
 }
 @media (min-width: 960px) {
   .solusi__wrap {
@@ -631,50 +728,103 @@ section {
 }
 
 /* -------------------------------------------------------------- manfaat -- */
-.manfaat__wrap {
+/* Panggung foto yang menahan layar. Scrim hanya di sisi tempat teks berada. */
+.manfaat {
+  padding-block: 0;
+  background: #0c2a20;
+  color: #fff;
+}
+.manfaat__panggung {
   display: grid;
-  gap: 2.5rem;
+  align-items: end;
+  background: #0c2a20;
+}
+.manfaat__foto {
+  position: absolute;
+  left: 0;
+  top: -40px;
+  width: 100%;
+  height: calc(100% + 80px);
+  max-width: none;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.manfaat__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(10 32 24 / 0.95) 0,
+    rgb(10 32 24 / 0.9) 44%,
+    rgb(10 32 24 / 0) 66%
+  );
+}
+.manfaat__wrap {
+  position: relative;
+  z-index: 2;
+  padding-bottom: clamp(2.5rem, 9svh, 5rem);
+}
+.manfaat__wrap .h-bagian {
+  color: #fff;
+  max-width: 16ch;
 }
 .manfaat__daftar {
   list-style: none;
-  margin: 0;
+  margin: 1.5rem 0 0;
   padding: 0;
+  display: grid;
   counter-reset: m;
 }
-.manfaat__daftar li {
+.manfaat__butir {
+  grid-area: 1 / 1;
   counter-increment: m;
   display: grid;
   gap: 0.5rem;
-  padding-block: 1.75rem;
-  border-top: 2px solid var(--hutan);
+  align-content: start;
 }
-.manfaat__daftar li::before {
+.manfaat__butir::before {
   content: counter(m);
   font-family: var(--sc-font-display);
   font-weight: 700;
-  font-size: 3rem;
+  font-size: 2.75rem;
   line-height: 1;
-  color: var(--hutan);
+  color: #fff;
 }
-.manfaat__daftar h3 {
+.manfaat__butir h3 {
+  color: #fff;
   font-size: 1.35rem;
   line-height: 1.2;
 }
+.manfaat__butir p {
+  max-width: 40ch;
+}
 @media (min-width: 960px) {
+  .manfaat__panggung {
+    align-items: center;
+  }
+  .manfaat__scrim {
+    background: linear-gradient(
+      to right,
+      rgb(10 32 24 / 0.94) 0,
+      rgb(10 32 24 / 0.88) 36%,
+      rgb(10 32 24 / 0) 68%
+    );
+  }
   .manfaat__wrap {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 5rem;
-    align-items: start;
+    padding-bottom: 0;
   }
-  .manfaat__daftar li {
-    grid-template-columns: 5rem minmax(0, 1fr);
-    column-gap: 1.5rem;
-    padding-block: 2.25rem;
+  .manfaat__wrap > * {
+    max-width: 30rem;
   }
-  .manfaat__daftar li::before {
+  .manfaat__butir {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+  .manfaat__butir::before {
     grid-row: 1 / span 2;
+    font-size: 3.25rem;
   }
-  .manfaat__daftar h3 {
+  .manfaat__butir h3 {
     font-size: 1.6rem;
   }
 }
@@ -713,7 +863,20 @@ section {
 
 /* ------------------------------------------------------------------ faq -- */
 .faq {
-  border-top: 1px solid var(--garis);
+  position: relative;
+  overflow: clip;
+  background: var(--putih);
+}
+.faq::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/kontur.svg') 100% 50% / cover no-repeat;
+  opacity: 0.09;
+  pointer-events: none;
+}
+.faq__wrap {
+  position: relative;
 }
 .faq__wrap {
   display: grid;
@@ -765,20 +928,54 @@ section {
 }
 
 /* --------------------------------------------------------------- daftar -- */
+/* Foto sebagai latar. Scrim hanya di sisi teks. Formulir duduk di panel hijau. */
 .daftar {
-  background: var(--hutan);
+  position: relative;
+  overflow: clip;
+  background: #0c2a20;
   color: #fff;
+  padding-top: 13rem;
+}
+.daftar__latar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 26rem;
+  overflow: clip;
+}
+.daftar__latar img {
+  position: absolute;
+  left: 0;
+  top: -30px;
+  width: 100%;
+  height: calc(100% + 60px);
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.daftar__latar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgb(12 42 32 / 0) 0,
+    rgb(12 42 32 / 0.1) 30%,
+    rgb(12 42 32 / 0.9) 52%,
+    #0c2a20 100%
+  );
 }
 .daftar__wrap {
+  position: relative;
+  z-index: 2;
   display: grid;
   gap: 2.5rem;
-  justify-items: center;
+  justify-items: stretch;
 }
 .daftar__kepala {
   display: grid;
   gap: 1rem;
-  justify-items: center;
-  text-align: center;
+  justify-items: start;
 }
 .daftar__kepala .h-bagian {
   max-width: 16ch;
@@ -786,11 +983,42 @@ section {
 .daftar__kepala p {
   font-size: 1.1rem;
 }
+@media (min-width: 960px) {
+  .daftar {
+    padding-top: var(--jarak);
+  }
+  .daftar__latar {
+    inset: 0;
+    height: auto;
+  }
+  .daftar__latar::before {
+    background: linear-gradient(
+      to right,
+      rgb(12 42 32 / 0.94) 0,
+      rgb(12 42 32 / 0.88) 34%,
+      rgb(12 42 32 / 0.3) 70%,
+      rgb(12 42 32 / 0.1) 100%
+    );
+  }
+  .daftar__wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    align-items: center;
+    gap: 4rem;
+  }
+}
 
 .form {
-  width: min(100%, 36rem);
+  width: 100%;
   display: grid;
   gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--hutan);
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+@media (min-width: 700px) {
+  .form {
+    padding: 2.25rem;
+  }
 }
 .form__jenis {
   border: 0;
@@ -955,6 +1183,9 @@ section {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .tumpuk {
+    --sp: 1;
   }
   .tombol,
   .skema__kepala::after,

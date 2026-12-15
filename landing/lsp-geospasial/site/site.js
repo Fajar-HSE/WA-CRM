@@ -1,4 +1,4 @@
-/* LSP Geospasial. Kode halaman: ilustrasi tumpukan lapisan peta (diam),
+/* Kode halaman: ilustrasi tumpukan lembar peta (merenggang lewat --sc-p),
    pra-pilih skema dari tombol, dan formulir. Engine scrollcraft.js tidak
    diubah; di sini hanya dipasang untuk animasi masuk dan hitung angka. */
 (() => {

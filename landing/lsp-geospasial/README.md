@@ -15,12 +15,13 @@ site/                 yang diterbitkan (output directory)
   site.css, site.js   gaya dan kode halaman
   scrollcraft.*       engine animasi masuk, dipakai apa adanya
   _headers            header keamanan + CSP ketat
-  assets/             logo, favicon, font, og.png
+  assets/             logo ICC, foto, kontur, favicon, font, og.jpg
 functions/api/daftar.js   Pages Function: validasi lalu teruskan ke Sheets
 apps-script.gs        kode Google Apps Script (tempel di Google Sheets)
 scripts/skema.mjs     data skema dan unit (sumber tunggal)
 scripts/testimoni.mjs data testimoni (kosong = bagian tidak tampil)
 scripts/build.mjs     mengisi daerah gen di index.html
+scripts/kontur.mjs    membuat assets/kontur*.svg (garis kontur dari medan buatan)
 test/daftar.test.mjs  tes Pages Function
 ```
 
@@ -75,7 +76,16 @@ Halaman ini tidak memuat angka, klaim, atau kutipan yang belum Anda berikan.
   membantu memilih skema.
 - **Kebijakan mengikuti lebih dari satu skema** dan **pengakuan unit antar
   skema**: sengaja tidak disebut.
-- **Logo dan warna**: logo adalah LSP Geospasial, warna bertema peta
+- **Foto**: empat foto kegiatan (`assets/foto-*.webp`) dipakai di hero,
+  Masalah dan Solusi, Tiga Manfaat, dan Final CTA. Keterangan dan teks alt
+  hanya menggambarkan yang terlihat. Mohon cek keterangan "Kelas pengantar GIS
+  di Yogyakarta" dan pastikan semua orang di foto setuju fotonya dipajang.
+  Spanduk di foto menyebut tahun berbeda dari slide (2026 dan 2025); halaman
+  tidak mencantumkan tanggal.
+- **Nama penyelenggara**: logo di halaman adalah ICC (Indonesian
+  Certification Center), tetapi judul halaman, kolofon, dan data terstruktur
+  masih bertuliskan LSP Geospasial. Putuskan satu nama, lalu samakan.
+- **Logo dan warna**: logo ICC (latar transparan), warna bertema peta
   topografi (hijau hutan `#123F2F`, kertas peta `#EDF0E1`, air `#1F7A84`
   hanya di ilustrasi, aksen oranye `#FF8A1F` khusus tombol). Ubah di `:root`
   `site.css`.

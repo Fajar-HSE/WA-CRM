@@ -27,7 +27,7 @@
     <meta property="og:url" content="https://sertifikasigis.my.id/" />
     <meta
       property="og:image"
-      content="https://sertifikasigis.my.id/assets/og.png"
+      content="https://sertifikasigis.my.id/assets/og.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -55,7 +55,7 @@
         "@type": "Organization",
         "name": "LSP Geospasial",
         "url": "https://sertifikasigis.my.id/",
-        "logo": "https://sertifikasigis.my.id/assets/logo-lsp-geospasial.webp",
+        "logo": "https://sertifikasigis.my.id/assets/logo-icc.webp",
         "telephone": "+6285328883511",
         "email": "dwifajar15@gmail.com"
       }
@@ -64,12 +64,16 @@
   <body>
     <header class="atas">
       <div class="sc-wrap atas__wrap">
-        <a class="atas__logo" href="#hero" aria-label="LSP Geospasial, ke atas">
+        <a
+          class="atas__logo"
+          href="#hero"
+          aria-label="Indonesian Certification Center, ke atas"
+        >
           <img
-            src="assets/logo-lsp-geospasial.webp"
-            width="477"
-            height="191"
-            alt="LSP Geospasial"
+            src="assets/logo-icc.webp"
+            width="545"
+            height="208"
+            alt="ICC, Indonesian Certification Center"
           />
         </a>
         <a class="tombol tombol--kecil" href="#daftar">Daftar sekarang</a>
@@ -77,8 +81,22 @@
     </header>
 
     <main id="isi">
-      <!-- 1. HERO: terbelah, teks kiri, ilustrasi lapisan peta kanan -->
-      <section class="hero" id="hero" aria-labelledby="h-hero">
+      <!-- 1. HERO: kertas peta + foto berlapis. Tiga bidang dengan kecepatan beda:
+           kontur (jauh), foto (tengah), kontur putih (dekat). -->
+      <section
+        class="hero"
+        id="hero"
+        data-sc-act="flow"
+        aria-labelledby="h-hero"
+      >
+        <img
+          class="hero__kontur"
+          data-sc-parallax="1.2"
+          src="assets/kontur.svg"
+          width="1200"
+          height="800"
+          alt=""
+        />
         <div class="sc-wrap hero__wrap">
           <div class="hero__teks" data-sc-in data-sc-stagger="80">
             <h1 class="hero__h" id="h-hero">
@@ -89,44 +107,68 @@
               peran Anda, lalu daftar lewat satu formulir.
             </p>
             <p class="hero__aksi">
-              <a class="tombol" href="#daftar">Daftar sekarang</a>
+              <a class="tombol" href="#daftar" data-sc-magnet="0.22"
+                >Daftar sekarang</a
+              >
             </p>
             <p class="hero__catatan">Untuk perorangan dan instansi.</p>
           </div>
-          <div
-            class="tumpuk"
-            data-tumpuk
-            role="img"
-            aria-label="Ilustrasi skematis empat lapisan peta yang tersusun bertingkat."
-          ></div>
+          <figure class="hero__foto">
+            <img
+              class="hero__gambar"
+              data-sc-parallax="0.4"
+              src="assets/foto-hero.webp"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+              alt="Delapan orang berfoto di depan spanduk pelatihan Sistem Informasi Geografis untuk skema Manajer, Analis, dan Operator Utama."
+            />
+            <img
+              class="hero__kontur-dekat"
+              data-sc-parallax="-1.2"
+              src="assets/kontur-putih.svg"
+              width="1200"
+              height="800"
+              alt=""
+            />
+          </figure>
         </div>
       </section>
 
-      <!-- 2. TRUST: logo dan angka yang bisa dicek di halaman ini -->
-      <section class="trust" id="trust" aria-label="Tentang LSP Geospasial">
+      <!-- 2. TRUST: logo ICC, empat lembar peta yang merenggang, angka yang bisa dicek -->
+      <section class="trust" id="trust" aria-label="Tentang penyelenggara">
         <div class="sc-wrap trust__wrap">
-          <img
-            class="trust__logo"
-            src="assets/logo-lsp-geospasial.webp"
-            width="477"
-            height="191"
-            alt="Logo LSP Geospasial"
-            loading="lazy"
-          />
-          <dl class="trust__angka" data-sc-in data-sc-stagger="70">
-            <div>
-              <dt>skema sertifikasi</dt>
-              <dd><span data-sc-count="0 4">4</span></dd>
-            </div>
-            <div>
-              <dt>unit kompetensi, lengkap dengan kodenya</dt>
-              <dd><span data-sc-count="0 24">24</span></dd>
-            </div>
-            <div>
-              <dt>unit dasar yang ada di semua skema</dt>
-              <dd><span data-sc-count="0 2">2</span></dd>
-            </div>
-          </dl>
+          <div
+            class="tumpuk"
+            data-tumpuk
+            data-sc-act="flow"
+            role="img"
+            aria-label="Ilustrasi skematis empat lembar peta, satu lembar untuk tiap skema."
+          ></div>
+          <div class="trust__isi">
+            <img
+              class="trust__logo"
+              src="assets/logo-icc.webp"
+              width="545"
+              height="208"
+              alt="Logo ICC, Indonesian Certification Center"
+              loading="lazy"
+            />
+            <dl class="trust__angka" data-sc-in data-sc-stagger="70">
+              <div>
+                <dt>skema sertifikasi</dt>
+                <dd><span data-sc-count="0 4">4</span></dd>
+              </div>
+              <div>
+                <dt>unit kompetensi, lengkap dengan kodenya</dt>
+                <dd><span data-sc-count="0 24">24</span></dd>
+              </div>
+              <div>
+                <dt>unit dasar yang ada di semua skema</dt>
+                <dd><span data-sc-count="0 2">2</span></dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -152,6 +194,22 @@
           </div>
 
           <div class="solusi__pilihan">
+            <figure class="solusi__foto" data-sc-act="flow">
+              <div
+                class="solusi__bingkai"
+                data-sc-reveal="left"
+                data-sc-reveal-at="0.12 0.45"
+              >
+                <img
+                  src="assets/foto-kelas.webp"
+                  width="1079"
+                  height="607"
+                  loading="lazy"
+                  alt="Ruang kelas: seorang pengajar berdiri di depan layar proyektor bertuliskan Introduction GIS, peserta duduk menghadap laptop."
+                />
+              </div>
+              <figcaption>Kelas pengantar GIS di Yogyakarta.</figcaption>
+            </figure>
             <!--gen:skema--><details class="skema" id="operator" open><summary class="skema__kepala"><span class="skema__no">1</span><span class="skema__nama">Operator Utama</span><span class="skema__jumlah">9 unit</span></summary><div class="skema__badan"><p class="skema__lede">Untuk Anda yang mengolah data peta: digitalisasi, input data ukur, dan pengaturan sistem koordinat.</p><ul class="unit-daftar"><li class="unit"><span class="unit__judul">Menggunakan Perangkat Komputer</span><span class="unit__kode">J.63OPR00.001.2</span></li><li class="unit"><span class="unit__judul">Mengoperasikan Perangkat Lunak Sistem Informasi Geografis</span><span class="unit__kode">M.71IGN00.098.2</span><span class="unit__juga">Ada di semua skema</span></li><li class="unit"><span class="unit__judul">Membaca Peta</span><span class="unit__kode">M.71IGN00.197.2</span><span class="unit__juga">Ada di semua skema</span></li><li class="unit"><span class="unit__judul">Mengonversi Data Geospasial Analog menjadi Digital</span><span class="unit__kode">M.71IGN00.099.3</span></li><li class="unit"><span class="unit__judul">Menginput Data Hasil Pengukuran Lapangan</span><span class="unit__kode">M.71IGN00.100.2</span></li><li class="unit"><span class="unit__judul">Melakukan Pemberian Sistem Koordinat Peta</span><span class="unit__kode">M.71IGN00.185.2</span></li><li class="unit"><span class="unit__judul">Melakukan Konversi Antar Format File Penyimpanan Data Geospasial</span><span class="unit__kode">M.71IGN00.187.2</span><span class="unit__juga">Juga di Teknisi</span></li><li class="unit"><span class="unit__judul">Mengedit Data Geospasial</span><span class="unit__kode">M.71IGN00.188.3</span><span class="unit__juga">Juga di Teknisi</span></li><li class="unit"><span class="unit__judul">Melakukan Transformasi Sistem Koordinat</span><span class="unit__kode">M.71IGN00.189.2</span></li></ul><p class="skema__aksi"><a class="tombol" href="#daftar" data-skema="operator">Daftar sekarang</a></p></div></details><details class="skema" id="teknisi"><summary class="skema__kepala"><span class="skema__no">2</span><span class="skema__nama">Teknisi dan Pemetaan</span><span class="skema__jumlah">9 unit</span></summary><div class="skema__badan"><p class="skema__lede">Untuk Anda yang merapikan data menjadi peta siap pakai: kompilasi, basis data kartografi, dan penyajian.</p><ul class="unit-daftar"><li class="unit"><span class="unit__judul">Mengoperasikan Perangkat Lunak Sistem Informasi Geografis</span><span class="unit__kode">M.71IGN00.098.2</span><span class="unit__juga">Ada di semua skema</span></li><li class="unit"><span class="unit__judul">Membaca Peta</span><span class="unit__kode">M.71IGN00.197.2</span><span class="unit__juga">Ada di semua skema</span></li><li class="unit"><span class="unit__judul">Melakukan Deteksi Permasalahan Perangkat Lunak dan Perangkat Keras SIG</span><span class="unit__kode">M.71IGN00.249.2</span></li><li class="unit"><span class="unit__judul">Melakukan Kompilasi Data Geospasial</span><span class="unit__kode">M.71IGN00.103.2</span></li><li class="unit"><span class="unit__judul">Mengintegrasikan Data Spasial dengan Data Nonspasial</span><span class="unit__kode">M.71IGN00.186.2</span></li><li class="unit"><span class="unit__judul">Melakukan Konversi Antar Format File Penyimpanan Data Geospasial</span><span class="unit__kode">M.71IGN00.187.2</span><span class="unit__juga">Juga di Operator</span></li><li class="unit"><span class="unit__judul">Mengedit Data Geospasial</span><span class="unit__kode">M.71IGN00.188.3</span><span class="unit__juga">Juga di Operator</span></li><li class="unit"><span class="unit__judul">Membangun Basis Data Kartografi</span><span class="unit__kode">M.71IGN00.255.2</span></li><li class="unit"><span class="unit__judul">Menyajikan Informasi Geospasial Sesuai Template yang Telah Disiapkan oleh Kartografer</span><span class="unit__kode">M.71IGN00.261.2</span></li></ul><p class="skema__aksi"><a class="tombol" href="#daftar" data-skema="teknisi">Daftar sekarang</a></p></div></details><details class="skema" id="analis"><summary class="skema__kepala"><span class="skema__no">3</span><span class="skema__nama">Analis</span><span class="skema__jumlah">10 unit</span></summary><div class="skema__badan"><p class="skema__lede">Untuk Anda yang merancang basis data spasial dan menjawab pertanyaan lewat analisis SIG.</p><ul class="unit-daftar"><li class="unit"><span class="unit__judul">Mengelola Tim Kerja</span><span class="unit__kode">M.71IGN00.025.1</span></li><li class="unit"><span class="unit__judul">Mengoperasikan Perangkat Lunak Sistem Informasi Geografis</span><span class="unit__kode">M.71IGN00.098.2</span><span class="unit__juga">Ada di semua skema</span></li><li class="unit"><span class="unit__judul">Membaca Peta</span><span class="unit__kode">M.71IGN00.197.2</span><span class="unit__juga">Ada di semua skema</span></li><li class="unit"><span class="unit__judul">Merancang Basis Data Spasial</span><span class="unit__kode">M.71IGN00.101.3</span></li><li class="unit"><span class="unit__judul">Membuat Basis Data Spasial</span><span class="unit__kode">M.71IGN00.102.3</span></li><li class="unit"><span class="unit__judul">Melakukan Analisis SIG Tingkat Dasar</span><span class="unit__kode">M.71IGN00.190.3</span></li><li class="unit"><span class="unit__judul">Membangun Model SIG Tingkat Dasar</span><span class="unit__kode">M.71IGN00.191.2</span></li><li class="unit"><span class="unit__judul">Melakukan Analisis SIG Tingkat Lanjut</span><span class="unit__kode">M.71IGN00.192.3</span><span class="unit__juga">Juga di Manajer</span></li><li class="unit"><span class="unit__judul">Mengelola Data Geospasial</span><span class="unit__kode">M.71IGN00.248.2</span><span class="unit__juga">Juga di Manajer</span></li><li class="unit"><span class="unit__judul">Melakukan Kontrol Kualitas Pekerjaan SIG</span><span class="unit__kode">M.71IGN00.285.2</span><span class="unit__juga">Juga di Manajer</span></li></ul><p class="skema__aksi"><a class="tombol" href="#daftar" data-skema="analis">Daftar sekarang</a></p></div></details><details class="skema" id="manajer"><summary class="skema__kepala"><span class="skema__no">4</span><span class="skema__nama">Manajer/Spesialis</span><span class="skema__jumlah">7 unit</span></summary><div class="skema__badan"><p class="skema__lede">Untuk Anda yang bertanggung jawab atas pekerjaan geospasial, model SIG lanjut, dan mutu hasilnya.</p><ul class="unit-daftar"><li class="unit"><span class="unit__judul">Mengelola Pekerjaan Geospasial</span><span class="unit__kode">M.71IGN00.024.2</span></li><li class="unit"><span class="unit__judul">Mengoperasikan Perangkat Lunak Sistem Informasi Geografis</span><span class="unit__kode">M.71IGN00.098.2</span><span class="unit__juga">Ada di semua skema</span></li><li class="unit"><span class="unit__judul">Membaca Peta</span><span class="unit__kode">M.71IGN00.197.2</span><span class="unit__juga">Ada di semua skema</span></li><li class="unit"><span class="unit__judul">Melakukan Analisis SIG Tingkat Lanjut</span><span class="unit__kode">M.71IGN00.192.3</span><span class="unit__juga">Juga di Analis</span></li><li class="unit"><span class="unit__judul">Membangun Model SIG Tingkat Lanjut</span><span class="unit__kode">M.71IGN00.193.2</span></li><li class="unit"><span class="unit__judul">Mengelola Data Geospasial</span><span class="unit__kode">M.71IGN00.248.2</span><span class="unit__juga">Juga di Analis</span></li><li class="unit"><span class="unit__judul">Melakukan Kontrol Kualitas Pekerjaan SIG</span><span class="unit__kode">M.71IGN00.285.2</span><span class="unit__juga">Juga di Analis</span></li></ul><p class="skema__aksi"><a class="tombol" href="#daftar" data-skema="manajer">Daftar sekarang</a></p></div></details><!--/gen:skema-->
             <details class="bandingkan">
               <summary>Bandingkan 24 unit di keempat skema</summary>
@@ -164,34 +222,53 @@
         </div>
       </section>
 
-      <!-- 4. TIGA MANFAAT: daftar bernomor, bukan kartu -->
-      <section class="manfaat" id="manfaat" aria-labelledby="h-manfaat">
-        <div class="sc-wrap manfaat__wrap">
-          <h2 class="h-bagian" id="h-manfaat" data-sc-in>
-            Tiga alasan memilih jalur ini.
-          </h2>
-          <ol class="manfaat__daftar" data-sc-in data-sc-stagger="90">
-            <li>
-              <h3>Jalur sesuai peran</h3>
-              <p>
-                Operator, teknisi, analis, dan manajer punya skema sendiri.
-                Anda diuji pada unit yang memang pekerjaan Anda.
-              </p>
-            </li>
-            <li>
-              <h3>Fondasi yang sama di semua tingkat</h3>
-              <p>
-                Membaca peta dan mengoperasikan perangkat lunak SIG ada di keempat skema. Naik tingkat berarti menambah.
-              </p>
-            </li>
-            <li>
-              <h3>Satu pendaftaran, sendiri atau satu tim</h3>
-              <p>
-                Satu formulir untuk perorangan dan instansi. Isi jumlah
-                peserta, tim kami menghubungi lewat WhatsApp.
-              </p>
-            </li>
-          </ol>
+      <!-- 4. TIGA MANFAAT: panggung foto yang menahan layar. Tiga alasan datang satu per satu. -->
+      <section
+        class="manfaat"
+        id="manfaat"
+        data-sc-act="pin"
+        data-sc-span="2.6"
+        aria-labelledby="h-manfaat"
+      >
+        <div class="manfaat__panggung" data-sc-stage>
+          <img
+            class="manfaat__foto"
+            data-sc-parallax="0.3"
+            src="assets/foto-uji.webp"
+            width="1600"
+            height="900"
+            loading="lazy"
+            alt="Dua orang duduk berhadapan di sebuah meja. Di atas meja ada laptop yang menampilkan peta."
+          />
+          <div class="manfaat__scrim" aria-hidden="true"></div>
+          <div class="sc-wrap manfaat__wrap">
+            <h2 class="h-bagian h-bagian--terang" id="h-manfaat">
+              Tiga alasan memilih jalur ini.
+            </h2>
+            <ol class="manfaat__daftar">
+              <li class="manfaat__butir" data-sc-cue="0 0.36 0">
+                <h3>Jalur sesuai peran</h3>
+                <p>
+                  Operator, teknisi, analis, dan manajer punya skema sendiri.
+                  Anda diuji pada unit yang memang pekerjaan Anda.
+                </p>
+              </li>
+              <li class="manfaat__butir" data-sc-cue="0.3 0.7">
+                <h3>Fondasi yang sama di semua tingkat</h3>
+                <p>
+                  Membaca peta dan mengoperasikan perangkat lunak SIG ada di
+                  keempat skema. Naik tingkat berarti menambah.
+                </p>
+              </li>
+              <li class="manfaat__butir" data-sc-cue="0.64 1">
+                <h3>Satu pendaftaran, sendiri atau satu tim</h3>
+                <p>
+                  Satu formulir untuk perorangan dan instansi. Isi jumlah
+                  peserta, tim kami menghubungi lewat WhatsApp.
+                </p>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -240,7 +317,22 @@
       </section>
 
       <!-- 7. FINAL CTA: judul di tengah, lalu formulir -->
-      <section class="daftar" id="daftar" aria-labelledby="h-daftar">
+      <section
+        class="daftar"
+        id="daftar"
+        data-sc-act="flow"
+        aria-labelledby="h-daftar"
+      >
+        <div class="daftar__latar" data-sc-spotlight aria-hidden="true">
+          <img
+            data-sc-parallax="0.5"
+            src="assets/foto-daftar.webp"
+            width="1600"
+            height="900"
+            loading="lazy"
+            alt=""
+          />
+        </div>
         <div class="sc-wrap daftar__wrap">
           <div class="daftar__kepala" data-sc-in data-sc-stagger="70">
             <h2 class="h-bagian h-bagian--terang" id="h-daftar">

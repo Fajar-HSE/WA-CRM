@@ -1,9 +1,21 @@
 /* Tanpa JavaScript, jangan sembunyikan isi yang menunggu animasi masuk. */
 [data-sc-in],
-[data-sc-stagger] > * {
+[data-sc-stagger] > *,
+[data-sc-cue] {
   opacity: 1 !important;
   transform: none !important;
 }
-.tumpuk {
+[data-sc-reveal] {
+  clip-path: none !important;
+}
+.manfaat__panggung {
+  padding-block: 4rem;
+}
+.manfaat__foto,
+.manfaat__scrim {
   display: none;
+}
+.manfaat__butir {
+  grid-area: auto;
+  margin-bottom: 1.5rem;
 }

@@ -1,0 +1,9 @@
+/* Tanpa JavaScript, jangan sembunyikan isi yang menunggu animasi masuk. */
+[data-sc-in],
+[data-sc-stagger] > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.tumpuk {
+  display: none;
+}

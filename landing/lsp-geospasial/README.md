@@ -1,0 +1,81 @@
+# Landing page LSP Geospasial
+
+Halaman statis untuk sertifikasi kompetensi GIS (empat skema). Tanpa langkah
+build. Dihosting di Cloudflare Pages; formulir pendaftaran lewat satu Pages
+Function yang meneruskan data ke Google Sheets.
+
+Urutan section (aturan penyusunan): Hero, Trust, Masalah dan Solusi, Tiga
+Manfaat, Testimoni, FAQ, Final CTA. Semua tombol CTA menuju `#daftar`.
+
+## Struktur
+
+```
+site/                 yang diterbitkan (output directory)
+  index.html          markup; daerah <!--gen:...--> diisi build.mjs
+  site.css, site.js   gaya dan kode halaman
+  scrollcraft.*       engine animasi masuk, dipakai apa adanya
+  _headers            header keamanan + CSP ketat
+  assets/             logo, favicon, font, og.png
+functions/api/daftar.js   Pages Function: validasi lalu teruskan ke Sheets
+apps-script.gs        kode Google Apps Script (tempel di Google Sheets)
+scripts/skema.mjs     data skema dan unit (sumber tunggal)
+scripts/testimoni.mjs data testimoni (kosong = bagian tidak tampil)
+scripts/build.mjs     mengisi daerah gen di index.html
+test/daftar.test.mjs  tes Pages Function
+```
+
+## Jalankan lokal
+
+```bash
+node scripts/build.mjs            # setelah mengubah skema.mjs / testimoni.mjs
+npx serve site                    # atau server statis apa pun
+node --test test/daftar.test.mjs  # tes fungsi formulir
+```
+
+Ubah data skema atau testimoni hanya di `scripts/`, lalu jalankan `build.mjs`.
+Jangan edit isi di antara penanda `<!--gen:...-->` secara manual.
+
+## Deploy ke Cloudflare Pages
+
+1. Cloudflare Dashboard, Workers & Pages, Create, Pages, hubungkan repo
+   `fajar-hse/wa-crm`.
+2. Root directory: `landing/lsp-geospasial`. Build command: kosongkan.
+   Build output directory: `site`.
+3. Siapkan penampung data (langkah berikut), lalu isi dua variabel di
+   Settings, Variables and Secrets (jenis Secret):
+   - `SHEETS_WEBHOOK_URL`: URL web app Apps Script.
+   - `SHEETS_TOKEN`: string acak panjang, sama dengan Script Property `TOKEN`.
+4. Custom domains: tambahkan `sertifikasigis.my.id`.
+
+### Google Sheets
+
+1. Buat Google Sheet baru. Extensions, Apps Script, tempel isi `apps-script.gs`.
+2. Project Settings, Script Properties: tambah `TOKEN` dengan nilai yang sama
+   dengan `SHEETS_TOKEN`.
+3. Deploy, New deployment, tipe Web app. Execute as: Me. Who has access:
+   Anyone. Salin URL-nya ke `SHEETS_WEBHOOK_URL`.
+4. Opsional: isi `EMAIL_PEMBERITAHUAN` di skrip untuk email tiap pendaftar baru.
+
+Tanpa dua variabel itu, formulir menjawab 503 dan halaman menampilkan tautan
+WhatsApp sebagai cadangan.
+
+## Yang perlu Anda isi atau konfirmasi
+
+Halaman ini tidak memuat angka, klaim, atau kutipan yang belum Anda berikan.
+
+- **Testimoni**: bagian ini tidak tampil sampai `scripts/testimoni.mjs` berisi
+  kutipan nyata yang disetujui orangnya, lalu jalankan `build.mjs`.
+- **Biaya, jadwal, durasi, syarat peserta, lokasi**: belum ada di halaman.
+  FAQ saat ini menjawab "belum tercantum, tulis di formulir".
+- **Status lisensi LSP (BNSP)**: tidak diklaim di mana pun. Tambahkan bila
+  ingin dicantumkan, lengkap dengan nomornya.
+- **Janji tindak lanjut**: teks "Tim kami menghubungi Anda lewat WhatsApp"
+  perlu Anda pastikan bisa ditepati.
+- **Jawaban FAQ "Belum tahu, tolong bantu pilih"**: berarti tim bersedia
+  membantu memilih skema.
+- **Kebijakan mengikuti lebih dari satu skema** dan **pengakuan unit antar
+  skema**: sengaja tidak disebut.
+- **Logo dan warna**: logo adalah LSP Geospasial, warna memakai kit ICC
+  (navy `#004B87`, aksen oranye `#F47920` khusus tombol). Ganti di `site.css`
+  bila merek LSP berbeda.
+- **Alamat kantor**: belum ada.

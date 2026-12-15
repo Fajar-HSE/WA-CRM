@@ -8,3 +8,9 @@ package-lock.json
 # Generated / vendored
 supabase/migrations
 public/opus
+
+# Static landing page: vendored engine, and index.html has regions
+# filled by landing/lsp-geospasial/scripts/build.mjs
+landing/lsp-geospasial/site/scrollcraft.js
+landing/lsp-geospasial/site/scrollcraft.css
+landing/lsp-geospasial/site/index.html

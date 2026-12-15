@@ -1,0 +1,4 @@
+# Cloudflare Pages. Root proyek: landing/lsp-geospasial. Tanpa langkah build.
+name = "lsp-geospasial"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "site"

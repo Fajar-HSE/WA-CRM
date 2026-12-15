@@ -207,6 +207,9 @@
   }
 
   const LAPIS = [lapis1, lapis2, lapis3, lapis4];
+  // Nama di tepi depan tiap lembar. Lembar bawah menampakkan tepinya saat
+  // tumpukan merenggang, jadi keempat nama terbaca berurutan dari atas.
+  const LABEL = ['OPERATOR', 'TEKNISI', 'ANALIS', 'MANAJER'];
 
   function bangunTumpukan(host) {
     const badan = document.createElement('div');
@@ -217,7 +220,7 @@
       el.style.setProperty('--i', i);
       el.innerHTML =
         '<div class="lapis__alas"></div>' +
-        `<svg class="lapis__svg" viewBox="0 0 ${W} ${W}" aria-hidden="true" focusable="false">${gambar()}</svg>`;
+        `<svg class="lapis__svg" viewBox="0 0 ${W} ${W}" aria-hidden="true" focusable="false">${gambar()}<text class="g-label" x="66" y="364">${i + 1} ${LABEL[i]}</text></svg>`;
       badan.append(el);
     });
     host.replaceChildren(badan);
@@ -237,6 +240,19 @@
       : 'Halo ICC, saya ingin bertanya tentang skema sertifikasi GIS.';
     return `https://wa.me/${WA}?text=${encodeURIComponent(teks)}`;
   }
+
+  /* Kartu skema: "Lihat unit" membuka akordeon yang sesuai lalu menggulir. */
+  ALL('a[data-buka]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const d = document.getElementById(a.dataset.buka);
+      if (!d) return;
+      e.preventDefault();
+      d.open = true;
+      const gerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.scrollIntoView({ behavior: gerak ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', '#' + d.id);
+    })
+  );
 
   ALL('a[data-skema]').forEach((a) =>
     a.addEventListener('click', () => {
@@ -301,6 +317,14 @@
     }
   }
 
+  // Email dan catatan ada di <details>. Buka bila salah satunya bermasalah,
+  // supaya galat dan fokus tidak tersembunyi.
+  const lain = ONE('#form-lain');
+  const bukaLain = (kunci) => {
+    if (lain && kunci.some((k) => k === 'email' || k === 'catatan'))
+      lain.open = true;
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
@@ -314,7 +338,7 @@
       'website',
     ])
       data[k] = data[k] ?? '';
-    ['nama', 'wa', 'email', 'instansi', 'peserta'].forEach((k) =>
+    ['nama', 'wa', 'email', 'instansi', 'peserta', 'catatan'].forEach((k) =>
       galatDi(k, '')
     );
     const galat = validasi(data);
@@ -322,6 +346,7 @@
     if (kunci.length) {
       kunci.forEach((k) => galatDi(k, galat[k]));
       tampilkanStatus('Periksa isian yang ditandai.');
+      bukaLain(kunci);
       form.elements[kunci[0]].focus();
       return;
     }
@@ -342,6 +367,7 @@
         );
       } else if (res.status === 422 && hasil.galat) {
         Object.entries(hasil.galat).forEach(([k, v]) => galatDi(k, String(v)));
+        bukaLain(Object.keys(hasil.galat));
         tampilkanStatus('Periksa isian yang ditandai.');
       } else {
         tampilkanStatus('Data belum terkirim. Coba lagi, atau lewat', true);

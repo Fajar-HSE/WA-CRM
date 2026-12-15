@@ -42,21 +42,21 @@ Kenapa tujuh lainnya kalah:
   ini satu argumen (masalah, solusi, daftar), bukan etalase.
 - 2.7 Split stage melarang foto penuh sebelum resolusi dan teks di tengah.
 - 2.8 Rhythmic cutlist untuk merek berenergi tinggi dan melarang act lebih dari
-  sekitar 1,4 tinggi layar. Puncak halaman ini butuh act 2,6.
+  sekitar 1,4 tinggi layar. Puncak halaman ini butuh act 1,8.
 
 **Kurva rasa** (satu baris per act):
 
 1. Hero: dikenali. Foto orang sungguhan di depan spanduk skema, kontur bergerak
    pelan di belakang.
 2. Trust: tertata. Empat lembar peta merenggang, angka terhitung sekali.
-3. Masalah dan Solusi: lega. Foto kelas terbuka dari kiri sebagai bukti, lalu
-   unit per skema.
+3. Masalah dan Solusi: lega. Foto bersama terbuka dari kiri sebagai bukti, lalu
+   empat kartu skema, lalu unit per skema di akordeon yang tertutup.
 4. Tiga Manfaat (puncak): tenang. Layar tertahan di meja uji, tiga alasan datang
    satu per satu.
 5. FAQ: hening. Sengaja tanpa gerak.
-6. Final CTA: yakin. Foto penutup, panel formulir, tombol.
+6. Final CTA: yakin. Foto kelas yang digelapkan, panel formulir pendek (nama, WhatsApp, skema), tombol.
 
-**Puncak**: Tiga Manfaat, act terpanjang (2,6 tinggi layar). Di sini calon
+**Puncak**: Tiga Manfaat, act terpanjang (1,8 tinggi layar; semula 2,6, dipendekkan karena terlalu lama menahan layar). Di sini calon
 peserta melihat meja uji yang sebenarnya, dan tiga alasan muncul di sampingnya.
 
 **Kalimat "tell-someone"**: "Ini situs sertifikasi GIS yang memperlihatkan meja

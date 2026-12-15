@@ -47,7 +47,7 @@ const gen = {};
 gen['skema'] = skema
   .map(
     (s, i) =>
-      `<details class="skema" id="${s.id}"${i === 0 ? ' open' : ''}>` +
+      `<details class="skema" id="${s.id}">` +
       `<summary class="skema__kepala">` +
       `<span class="skema__no">${i + 1}</span>` +
       `<span class="skema__nama">${esc(s.nama)}</span>` +
@@ -62,6 +62,25 @@ gen['skema'] = skema
       `</div></details>`
   )
   .join('');
+
+// Kartu skema: empat pilihan terlihat sekaligus tanpa membuka akordeon.
+gen['kartu'] =
+  `<ul class="kartu-daftar">` +
+  skema
+    .map(
+      (s, i) =>
+        `<li class="kartu">` +
+        `<span class="kartu__no">${i + 1}</span>` +
+        `<h3 class="kartu__nama">${esc(s.nama)}</h3>` +
+        `<p class="kartu__lede">${esc(s.lede)}</p>` +
+        `<p class="kartu__jumlah">${s.units.length} unit kompetensi</p>` +
+        `<p class="kartu__aksi">` +
+        `<a class="tombol tombol--kecil" href="#daftar" data-skema="${s.id}">Pilih skema ini</a>` +
+        `<a class="kartu__lihat" href="#${s.id}" data-buka="${s.id}">Lihat unit<span class="sr"> ${esc(s.nama)}</span></a>` +
+        `</p></li>`
+    )
+    .join('') +
+  `</ul>`;
 
 // Matriks unit x skema.
 gen['matriks'] =

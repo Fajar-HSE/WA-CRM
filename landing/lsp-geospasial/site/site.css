@@ -215,7 +215,7 @@ section {
   width: 110%;
   height: 130%;
   max-width: none;
-  opacity: 0.22;
+  opacity: 0.12;
   pointer-events: none;
 }
 .hero__wrap {
@@ -227,7 +227,7 @@ section {
   order: -1;
   position: relative;
   margin: 0 calc(var(--sc-gutter) * -1);
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 8 / 5;
   overflow: clip;
   background: var(--hutan);
   border-radius: 0 0 var(--sudut) var(--sudut);
@@ -240,7 +240,7 @@ section {
   height: calc(100% + 48px);
   max-width: none;
   object-fit: cover;
-  object-position: 50% 80%;
+  object-position: 50% 70%;
 }
 .hero__kontur-dekat {
   position: absolute;
@@ -255,10 +255,10 @@ section {
   mask-image: linear-gradient(to bottom, #000 0, transparent 40%);
 }
 .hero__h {
-  font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4.25rem);
-  line-height: 1.04;
+  font-size: clamp(2.25rem, 1.1rem + 2.8vw, 3.75rem);
+  line-height: 1.06;
   letter-spacing: -0.03em;
-  max-width: 14ch;
+  max-width: 15ch;
 }
 .hero__p {
   margin-top: 1.25rem;
@@ -295,14 +295,14 @@ section {
     position: absolute;
     right: 0;
     bottom: 0;
-    width: 58%;
-    height: clamp(26rem, 80%, 44rem);
+    width: 60%;
+    height: clamp(24rem, 66%, 40rem);
     margin: 0;
     aspect-ratio: auto;
     border-radius: calc(var(--sudut) * 1.5) 0 0 calc(var(--sudut) * 1.5);
   }
   .hero__gambar {
-    object-position: 50% 60%;
+    object-position: 50% 55%;
   }
 }
 
@@ -417,6 +417,17 @@ section {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.g-label {
+  font-family: var(--sc-font-display);
+  font-weight: 800;
+  font-size: 27px;
+  letter-spacing: 0.06em;
+  fill: var(--hutan);
+  stroke: var(--kertas);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
 .g-sudut {
   stroke: var(--hutan);
   stroke-width: 3;
@@ -508,7 +519,7 @@ section {
 }
 .solusi__wrap {
   display: grid;
-  gap: 3rem;
+  gap: 2.5rem;
 }
 .solusi__cerita {
   display: grid;
@@ -523,7 +534,7 @@ section {
   color: var(--hutan);
 }
 .solusi__foto {
-  margin: 0 0 2.5rem;
+  margin: 0;
 }
 .solusi__bingkai {
   aspect-ratio: 16 / 9;
@@ -536,6 +547,7 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 60%;
 }
 .solusi__foto figcaption {
   margin-top: 0.6rem;
@@ -543,15 +555,102 @@ section {
   font-size: 0.85rem;
   color: var(--abu);
 }
+.solusi__skema {
+  margin-top: 4rem;
+}
+.solusi__sub {
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--hutan);
+}
+.solusi__sub--rinci {
+  margin-top: 4rem;
+}
+.solusi__rinci {
+  margin-top: 1.25rem;
+  max-width: 52rem;
+}
 @media (min-width: 960px) {
   .solusi__wrap {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 5rem;
-    align-items: start;
+    align-items: center;
   }
-  .solusi__cerita {
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
+  .solusi__skema {
+    margin-top: 5rem;
+  }
+}
+
+/* Kartu skema: empat pilihan terlihat sekaligus. */
+.kartu-daftar {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.kartu {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.9rem;
+  row-gap: 0.5rem;
+  grid-template-rows: auto auto auto 1fr;
+  padding: 1.4rem 1.25rem 1.25rem;
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut);
+}
+.kartu__no {
+  grid-row: span 4;
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--hutan);
+  opacity: 0.45;
+}
+.kartu__nama {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--hutan);
+}
+.kartu__lede {
+  font-size: 1rem;
+  max-width: 40ch;
+}
+.kartu__jumlah {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--abu);
+}
+.kartu__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.5rem;
+  align-self: end;
+}
+.kartu__lihat {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--hutan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+@media (min-width: 700px) {
+  .kartu-daftar {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .kartu {
+    padding: 1.75rem 1.5rem 1.5rem;
   }
 }
 
@@ -759,9 +858,9 @@ section {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgb(10 32 24 / 0.95) 0,
-    rgb(10 32 24 / 0.9) 44%,
-    rgb(10 32 24 / 0) 66%
+    rgb(10 32 24 / 0.94) 0,
+    rgb(10 32 24 / 0.88) 38%,
+    rgb(10 32 24 / 0) 58%
   );
 }
 .manfaat__wrap {
@@ -810,9 +909,9 @@ section {
   .manfaat__scrim {
     background: linear-gradient(
       to right,
-      rgb(10 32 24 / 0.94) 0,
-      rgb(10 32 24 / 0.88) 36%,
-      rgb(10 32 24 / 0) 68%
+      rgb(10 32 24 / 0.92) 0,
+      rgb(10 32 24 / 0.84) 34%,
+      rgb(10 32 24 / 0) 58%
     );
   }
   .manfaat__wrap {
@@ -1129,6 +1228,32 @@ section {
   .form__instansi {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
+}
+.form__lain summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.form__lain summary::-webkit-details-marker {
+  display: none;
+}
+.form__lain summary:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  border-radius: var(--sudut-kecil);
+}
+.form__lain-isi {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 0.75rem;
 }
 .form__jebakan {
   position: absolute;

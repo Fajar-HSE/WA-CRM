@@ -78,8 +78,10 @@ Halaman ini tidak memuat angka, klaim, atau kutipan yang belum Anda berikan.
   skema**: sengaja tidak disebut.
 - **Foto**: empat foto kegiatan (`assets/foto-*.webp`) dipakai di hero,
   Masalah dan Solusi, Tiga Manfaat, dan Final CTA. Keterangan dan teks alt
-  hanya menggambarkan yang terlihat. Mohon cek keterangan "Kelas pengantar GIS
-  di Yogyakarta" dan pastikan semua orang di foto setuju fotonya dipajang.
+  hanya menggambarkan yang terlihat. Pastikan semua orang di foto setuju
+  fotonya dipajang. Foto kelas (Final CTA) dan foto bersama (Masalah dan
+  Solusi) hanya berukuran 1079 px; foto asli beresolusi lebih tinggi akan
+  membuat tampilan lebih tajam.
   Spanduk di foto menyebut tahun berbeda dari slide (2026 dan 2025); halaman
   tidak mencantumkan tanggal.
 - **Nama penyelenggara**: ICC (Indonesian Certification Center), sesuai logo.

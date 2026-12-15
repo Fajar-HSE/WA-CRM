@@ -20,7 +20,9 @@ functions/api/daftar.js   Pages Function: validasi lalu teruskan ke Sheets
 apps-script.gs        kode Google Apps Script (tempel di Google Sheets)
 scripts/skema.mjs     data skema dan unit (sumber tunggal)
 scripts/testimoni.mjs data testimoni (kosong = bagian tidak tampil)
-scripts/build.mjs     mengisi daerah gen di index.html
+scripts/build.mjs     mengisi daerah gen di index.html, membuat JSON-LD (FAQPage dibaca
+                      dari FAQ di halaman) dan sitemap.xml dengan lastmod
+scripts/lastmod.json  sidik isi situs dan tanggal ubah terakhir untuk lastmod
 scripts/kontur.mjs    membuat assets/kontur*.svg (garis kontur dari medan buatan)
 test/daftar.test.mjs  tes Pages Function
 ```

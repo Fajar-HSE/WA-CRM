@@ -4,9 +4,10 @@
 //   node scripts/build.mjs
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { skema, turunan } from './skema.mjs';
+import { skema, turunan, kontak } from './skema.mjs';
 import { testimoni } from './testimoni.mjs';
 
 const akar = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -131,7 +132,88 @@ gen['testimoni'] = testimoni.length
     `</div></section>`
   : '';
 
+// Data terstruktur. FAQPage dibaca dari FAQ yang tampil di halaman, supaya
+// isinya selalu sama dengan yang dilihat pengunjung (syarat Google).
+const SITUS = `https://${kontak.situs}/`;
+const entitas = { '&ldquo;': '"', '&rdquo;': '"', '&amp;': '&', '&nbsp;': ' ' };
+const teks = (h) =>
+  h
+    .replace(/<\/li>/g, '. ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z]+;/g, (e) => entitas[e] ?? e)
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:])/g, '$1')
+    .replace(/\.\s*\./g, '.')
+    .trim();
+
+function faqDari(html) {
+  const blok = html.match(
+    /<div class="faq__daftar">([\s\S]*?)<\/div>\s*<\/div>\s*<\/section>/
+  );
+  if (!blok) throw new Error('Blok FAQ tidak ditemukan di index.html');
+  return [
+    ...blok[1].matchAll(
+      /<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g
+    ),
+  ].map((m) => ({ q: teks(m[1]), a: teks(m[2]) }));
+}
+
+function jsonld(html) {
+  const faq = faqDari(html);
+  if (faq.length === 0) throw new Error('FAQ kosong');
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITUS}#organisasi`,
+        name: 'Indonesian Certification Center',
+        alternateName: 'ICC',
+        url: SITUS,
+        logo: `${SITUS}assets/logo-icc.webp`,
+        telephone: `+${kontak.wa}`,
+        email: kontak.email,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITUS}#situs`,
+        url: SITUS,
+        name: 'Sertifikasi dan Pelatihan Kompetensi GIS',
+        inLanguage: 'id-ID',
+        publisher: { '@id': `${SITUS}#organisasi` },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${SITUS}#halaman`,
+        url: SITUS,
+        name: 'Sertifikasi dan Pelatihan Kompetensi GIS | ICC',
+        inLanguage: 'id-ID',
+        isPartOf: { '@id': `${SITUS}#situs` },
+        about: { '@id': `${SITUS}#organisasi` },
+        primaryImageOfPage: `${SITUS}assets/og.jpg`,
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITUS}#faq`,
+        inLanguage: 'id-ID',
+        mainEntity: faq.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      },
+    ],
+  };
+  const isi = JSON.stringify(data, null, 2)
+    .replaceAll('<', '\\u003c')
+    .split('\n')
+    .map((b) => `      ${b}`)
+    .join('\n');
+  return `<script type="application/ld+json">\n${isi}\n    </script>`;
+}
+
 let html = await readFile(berkas, 'utf8');
+gen['jsonld'] = jsonld(html);
 for (const [nama, isi] of Object.entries(gen)) {
   const re = new RegExp(`(<!--gen:${nama}-->)[\\s\\S]*?(<!--/gen:${nama}-->)`);
   if (!re.test(html))
@@ -139,6 +221,32 @@ for (const [nama, isi] of Object.entries(gen)) {
   html = html.replace(re, (_, a, b) => `${a}${isi}${b}`);
 }
 await writeFile(berkas, html);
+
+// Sitemap dengan lastmod. Tanggal hanya berganti bila isi situs berganti,
+// jadi menjalankan build berulang tidak mengubah apa pun.
+const jejak = join(akar, 'scripts', 'lastmod.json');
+const sidik = createHash('sha256');
+for (const f of [
+  'index.html',
+  'site.css',
+  'site.js',
+  'scrollcraft.js',
+  'scrollcraft.css',
+])
+  sidik.update(await readFile(join(akar, 'site', f)));
+const hash = sidik.digest('hex').slice(0, 16);
+let lm = { hash: '', tanggal: '' };
+try {
+  lm = JSON.parse(await readFile(jejak, 'utf8'));
+} catch {}
+if (lm.hash !== hash) {
+  lm = { hash, tanggal: new Date().toISOString().slice(0, 10) };
+  await writeFile(jejak, JSON.stringify(lm, null, 2) + '\n');
+}
+await writeFile(
+  join(akar, 'site', 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITUS}</loc>\n    <lastmod>${lm.tanggal}</lastmod>\n  </url>\n</urlset>\n`
+);
 console.log(
   `ok: ${Object.keys(gen).length} daerah diisi, ${total} unit unik, ${testimoni.length} testimoni.`
 );

@@ -29,7 +29,30 @@
       property="og:image"
       content="https://sertifikasigis.my.id/assets/og.jpg"
     />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Peserta pelatihan GIS berfoto bersama di depan spanduk skema Manajer, Analis, dan Operator Utama."
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Sertifikasi dan Pelatihan Kompetensi GIS | ICC"
+    />
+    <meta
+      name="twitter:description"
+      content="Empat skema sertifikasi GIS, dari Operator Utama sampai Manajer/Spesialis. Lihat unit kompetensinya dan daftar."
+    />
+    <meta
+      name="twitter:image"
+      content="https://sertifikasigis.my.id/assets/og.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Peserta pelatihan GIS berfoto bersama di depan spanduk skema Manajer, Analis, dan Operator Utama."
+    />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
     <link
@@ -49,17 +72,94 @@
     <link rel="stylesheet" href="scrollcraft.css?v=5" />
     <link rel="stylesheet" href="site.css?v=5" />
     <noscript><link rel="stylesheet" href="noscript.css" /></noscript>
-    <script type="application/ld+json">
+    <!--gen:jsonld--><script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Indonesian Certification Center",
-        "url": "https://sertifikasigis.my.id/",
-        "logo": "https://sertifikasigis.my.id/assets/logo-icc.webp",
-        "telephone": "+6285328883511",
-        "email": "dwifajar15@gmail.com"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://sertifikasigis.my.id/#organisasi",
+            "name": "Indonesian Certification Center",
+            "alternateName": "ICC",
+            "url": "https://sertifikasigis.my.id/",
+            "logo": "https://sertifikasigis.my.id/assets/logo-icc.webp",
+            "telephone": "+6285328883511",
+            "email": "dwifajar15@gmail.com"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sertifikasigis.my.id/#situs",
+            "url": "https://sertifikasigis.my.id/",
+            "name": "Sertifikasi dan Pelatihan Kompetensi GIS",
+            "inLanguage": "id-ID",
+            "publisher": {
+              "@id": "https://sertifikasigis.my.id/#organisasi"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://sertifikasigis.my.id/#halaman",
+            "url": "https://sertifikasigis.my.id/",
+            "name": "Sertifikasi dan Pelatihan Kompetensi GIS | ICC",
+            "inLanguage": "id-ID",
+            "isPartOf": {
+              "@id": "https://sertifikasigis.my.id/#situs"
+            },
+            "about": {
+              "@id": "https://sertifikasigis.my.id/#organisasi"
+            },
+            "primaryImageOfPage": "https://sertifikasigis.my.id/assets/og.jpg"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://sertifikasigis.my.id/#faq",
+            "inLanguage": "id-ID",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Skema mana yang cocok untuk saya?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Operator Utama: mengolah data peta. Teknisi dan Pemetaan: menyusun peta. Analis: merancang basis data dan analisis. Manajer/Spesialis: memimpin pekerjaan. Belum yakin? Pilih \"Belum tahu\" di formulir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Apa yang diuji?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Unit kompetensi. Kode dan judul tiap unit tertera di bagian skema."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Bisakah instansi mendaftarkan banyak peserta?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Bisa. Pilih \"Instansi\" di formulir, lalu isi nama instansi dan jumlah peserta."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Berapa biaya dan kapan jadwalnya?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Biaya dan jadwal belum tercantum di sini. Tulis pertanyaan Anda di kolom catatan formulir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Bagaimana cara mendaftar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Isi formulir di bagian bawah. Tim kami menghubungi Anda lewat WhatsApp."
+                }
+              }
+            ]
+          }
+        ]
       }
-    </script>
+    </script><!--/gen:jsonld-->
   </head>
   <body>
     <header class="atas">
@@ -313,7 +413,7 @@
             <details>
               <summary>Berapa biaya dan kapan jadwalnya?</summary>
               <p>
-                Biaya dan jadwal belum tercantum di sini. Tulis pertanyaan Anda di formulir.
+                Biaya dan jadwal belum tercantum di sini. Tulis pertanyaan Anda di kolom catatan formulir.
               </p>
             </details>
             <details>

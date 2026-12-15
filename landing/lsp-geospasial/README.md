@@ -1,4 +1,4 @@
-# Landing page LSP Geospasial
+# Landing page sertifikasi GIS (ICC)
 
 Halaman statis untuk sertifikasi kompetensi GIS (empat skema). Tanpa langkah
 build. Dihosting di Cloudflare Pages; formulir pendaftaran lewat satu Pages
@@ -82,9 +82,9 @@ Halaman ini tidak memuat angka, klaim, atau kutipan yang belum Anda berikan.
   di Yogyakarta" dan pastikan semua orang di foto setuju fotonya dipajang.
   Spanduk di foto menyebut tahun berbeda dari slide (2026 dan 2025); halaman
   tidak mencantumkan tanggal.
-- **Nama penyelenggara**: logo di halaman adalah ICC (Indonesian
-  Certification Center), tetapi judul halaman, kolofon, dan data terstruktur
-  masih bertuliskan LSP Geospasial. Putuskan satu nama, lalu samakan.
+- **Nama penyelenggara**: ICC (Indonesian Certification Center), sesuai logo.
+  Nomor WhatsApp dan email di kolofon adalah data yang Anda berikan; pastikan
+  masih milik ICC.
 - **Logo dan warna**: logo ICC (latar transparan), warna bertema peta
   topografi (hijau hutan `#123F2F`, kertas peta `#EDF0E1`, air `#1F7A84`
   hanya di ilustrasi, aksen oranye `#FF8A1F` khusus tombol). Ubah di `:root`

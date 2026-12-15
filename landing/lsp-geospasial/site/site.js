@@ -233,8 +233,8 @@
   function linkWA(idSkema) {
     const nama = NAMA_SKEMA[idSkema];
     const teks = nama
-      ? `Halo LSP Geospasial, saya ingin bertanya tentang skema ${nama}.`
-      : 'Halo LSP Geospasial, saya ingin bertanya tentang skema sertifikasi GIS.';
+      ? `Halo ICC, saya ingin bertanya tentang skema ${nama}.`
+      : 'Halo ICC, saya ingin bertanya tentang skema sertifikasi GIS.';
     return `https://wa.me/${WA}?text=${encodeURIComponent(teks)}`;
   }
 
@@ -338,7 +338,7 @@
         form.reset();
         aturJenis();
         tampilkanStatus(
-          'Data terkirim. Tim LSP Geospasial akan menghubungi Anda lewat WhatsApp.'
+          'Data terkirim. Tim ICC akan menghubungi Anda lewat WhatsApp.'
         );
       } else if (res.status === 422 && hasil.galat) {
         Object.entries(hasil.galat).forEach(([k, v]) => galatDi(k, String(v)));

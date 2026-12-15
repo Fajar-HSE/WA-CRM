@@ -1,5 +1,5 @@
 // Sumber data skema. Kode dan judul unit disalin apa adanya dari data yang
-// diberikan LSP Geospasial. Ubah di sini, lalu jalankan `node scripts/build.mjs`.
+// diberikan pemilik (ICC). Ubah di sini, lalu jalankan `node scripts/build.mjs`.
 
 export const kontak = {
   wa: '6285328883511', // 0853 2888 3511 dalam format internasional
